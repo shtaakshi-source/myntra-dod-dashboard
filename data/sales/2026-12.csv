@@ -41,7 +41,7 @@ date,style_id,units,revenue,fbm_units,gross_units,gross_fbm_units,seller_sku,sty
 2026-12-01,20191072,4,1152.0,0,5,0,LP-LM-BR-020,Nat Habit Beetroot Rose Fresh Crushed Lip Mura For Lush Pink Lips - 20g,Lip Scrub
 2026-12-01,20191084,1,200.0,0,1,0,LP-LM-BR-012,Nat Habit Beetroot Rose Lip Scrub for Lip Lightening & Care - Chemical-Free - 12g,Lip Scrub
 2026-12-01,20191168,4,976.0,0,4,0,BC-CP-CA-200,Nat Habit Cold Pressed 100% Pure Castor Oil with Vitamin E & Omega-6 for Skin & Hair-200ml,Hair Oil
-2026-12-01,20191172,7,1778.0,0,8,0,BC-CP-SE-200,Nat Habit Cold Pressed 100% Pure Sesame Oil for Skin & Hair Zero Preservatives - 200ml,Massage Oils
+2026-12-01,20191172,6,1524.0,0,8,0,BC-CP-SE-200,Nat Habit Cold Pressed 100% Pure Sesame Oil for Skin & Hair Zero Preservatives - 200ml,Massage Oils
 2026-12-01,20191174,1,586.0,0,1,0,BC-CP-AL-100,Nat Habit 100% Pure Cold Pressed Almond Body Oil for Deep Moisturisation - 100 ml,Massage Oils
 2026-12-01,20191796,1,330.0,0,1,0,BC-EO-LV-015,Nat Habit 100% Pure Lavender Essential Oil to Treat Acne - 15 ml,Massage Oils
 2026-12-01,20191806,1,330.0,0,1,0,BC-EO-TU-015,Nat Habit 100% Pure Turmeric Essential Oil to Treats Acne - 15 ml,Massage Oils
@@ -52,7 +52,7 @@ date,style_id,units,revenue,fbm_units,gross_units,gross_fbm_units,seller_sku,sty
 2026-12-01,20470756,2,418.0,0,2,0,FC-KL-PBC-040,Nat Habit Fresh Pumpkin Black Clay Face Mask - Deep Detox & Cleansing - 40g,Mask and Peel
 2026-12-01,20470760,2,458.0,0,3,0,FC-KL-CN-040,Nat Habit Chandan Nagakesar Face Mask Lepa for Glowing & Brightening Skin - 40g,Mask and Peel
 2026-12-01,21304874,1,592.0,0,1,0,CB-BA-BSBM-02,Nat Habit Kids Winter Combo of Hair Scalp Oil & Body Massage Oil,Baby Body Oil
-2026-12-01,21304878,8,2472.0,0,8,0,BA-WHO-BM-110,Nat Habit Brahmi Matsyakshi Winter Baby Hair & Scalp Oil for Healthy Growth - 110ml,Baby Hair Oil
+2026-12-01,21304878,6,1854.0,0,8,0,BA-WHO-BM-110,Nat Habit Brahmi Matsyakshi Winter Baby Hair & Scalp Oil for Healthy Growth - 110ml,Baby Hair Oil
 2026-12-01,21304902,1,251.0,0,2,0,HR-HO-NB-100,Nat Habit Neem Bhringraj Winter Dasabuti Hair Oil for Anti Dandruff - 100 ml,Hair Oil
 2026-12-01,21304906,8,2240.0,0,8,0,HR-HO-HA-100,Nat Habit Hibiscus Amla Winter Dasabuti Hair Oil for Hair Growth & Thickness - 100ml,Hair Oil
 2026-12-01,21304910,3,813.0,0,3,0,HR-HO-CS-100,Nat Habit Curry Sesame Winter Dasabuti Hair Oil with 15 Herbs for Oily & Curly Hair- 100ml,Hair Oil
@@ -78,7 +78,7 @@ date,style_id,units,revenue,fbm_units,gross_units,gross_fbm_units,seller_sku,sty
 2026-12-01,22195258,1,184.0,0,1,0,FC-EM-HS2-025,Nat Habit Set of 2 Fresh Exfoliating Mura Face Exfoliator with Honey  Sunflower-25g Each,Face Scrub and Exfoliator
 2026-12-01,22195268,1,184.0,0,1,0,FC-EM-FG2-025,Nat Habit Fresh Exfoliating Mura Exfoliator with Five Gram & Clay Fuse - 25 g,Face Scrub and Exfoliator
 2026-12-01,22228524,1,306.0,0,1,0,BC-SM-CID-120,Nat Habit Double Cocoa Body Butter Body Moisturization Dry Repair - 120 ml,Body Butter
-2026-12-01,22228532,1,289.0,0,1,0,BC-SM-RFR-120,Nat Habit Fig Rose Prima Light Body Butter Body Moisturisation Skin Brightening - 120ml,Body Butter
+2026-12-01,22228532,0,0.0,0,1,0,BC-SM-RFR-120,Nat Habit Fig Rose Prima Light Body Butter Body Moisturisation Skin Brightening - 120ml,Body Butter
 2026-12-01,22267350,3,576.0,0,3,0,BA-BP-SC-150,Nat Habit Talc Free Natural Kusha Baby Powder with Shwet Chandan-Eco Friendly Pack - 150g,Baby Powder
 2026-12-01,22295992,2,578.0,0,2,0,BC-SM-MNS-120,Nat Habit Multi-Nut Shea Omega-3 Fresh Whipped Skin Malai Body Butter - 120 ml,Body Butter
 2026-12-01,22295996,1,441.0,0,1,0,BC-SM-CID-200,Nat Habit Double Cocoa Intense Derma Care Fresh Whipped Skin Malai Body Butter - 200 ml,Body Butter
@@ -98,19 +98,19 @@ date,style_id,units,revenue,fbm_units,gross_units,gross_fbm_units,seller_sku,sty
 2026-12-01,22788614,1,411.0,0,1,0,BA-PBO-VCO-200,"Nat Habit Kids 100% Pure Virgin Coconut Baby Oil with Vitamin E & Omega-3,6 - 200ml",Baby Body Oil
 2026-12-01,22788616,1,469.0,0,1,0,BA-PBO-AL-100,"Nat Habit Pure Almond Baby Oil Enriched with Vit E  Omega-3, 6 - 100ml",Baby Body Oil
 2026-12-01,22788618,2,1722.0,0,2,0,BA-PBO-AL-200,Nat Habit Kids 100% Pure Almond Baby Oil for Skin & Hair with Vit E & Omega 3 - 100ml,Baby Body Oil
-2026-12-01,24264040,10,2250.0,4,10,4,FC-FW-PBCR-100,Nat Habit Tikta Purifying Bitter Milk Cream Face Wash with Milk+Karvela+Cashew - 100 g,Face Wash and Cleanser
+2026-12-01,24264040,8,1800.0,4,10,4,FC-FW-PBCR-100,Nat Habit Tikta Purifying Bitter Milk Cream Face Wash with Milk+Karvela+Cashew - 100 g,Face Wash and Cleanser
 2026-12-01,24264044,1,225.0,0,2,0,FC-FW-MVCR-100,Nat Habit Moringa Vitamin-C Natural Face Wash for Pimple & Oil Control - 100g,Face Wash and Cleanser
-2026-12-01,24265124,21,4998.0,6,24,8,FC-FW-BNGL-100,Nat Habit Anti Acne Facewash - 100g,Face Wash and Cleanser
+2026-12-01,24265124,20,4760.0,5,24,8,FC-FW-BNGL-100,Nat Habit Anti Acne Facewash - 100g,Face Wash and Cleanser
 2026-12-01,25219186,7,1400.0,0,7,0,FC-FW-RCGL-100,Nat Habit Men's Brightening & Oil Balance Tikta Face Wash - 100 g,Face Wash and Cleanser
-2026-12-01,25224054,17,2397.0,12,18,12,AC-KNC-WTSS-00,Nat Habit Kacchi Neem Wide Wooden Tooth Comb - Soaked in 17 Herbs & Oils for Hair Growth,Hair Brush and Comb
+2026-12-01,25224054,16,2256.0,11,18,12,AC-KNC-WTSS-00,Nat Habit Kacchi Neem Wide Wooden Tooth Comb - Soaked in 17 Herbs & Oils for Hair Growth,Hair Brush and Comb
 2026-12-01,25224058,1,167.0,0,1,0,AC-KNC-FTSL-00,Nat Habit Kacchi Neem Large Fine Wooden Tooth Comb - Soaked in 17 Herbs & Oils - Beige,Hair Brush and Comb
 2026-12-01,25224060,2,282.0,0,2,0,AC-KNC-FTSS-00,Nat Habit Kacchi Neem Handmade Fine Wooden Tooth Comb for Long Thick Hair,Hair Brush and Comb
 2026-12-01,25224062,2,282.0,0,2,0,AC-KNC-WTB-00,Nat Habit Kacchi Neem Handmade Wooden Wide Tooth Bounce Comb for Long Thick Hair,Hair Brush and Comb
-2026-12-01,25247830,78,13573.0,0,79,0,HR-HE-RT2-060,Nat Habit 2Pcs Root Touch Up Henna with Black Tea & Herbs 60g each - Rich Brown,Hair Colour
+2026-12-01,25247830,75,13051.0,0,79,0,HR-HE-RT2-060,Nat Habit 2Pcs Root Touch Up Henna with Black Tea & Herbs 60g each - Rich Brown,Hair Colour
 2026-12-01,25584294,190,46360.0,96,200,100,FC-FW-BUPA-100,Nat Habit Brightening Ubtan Face Wash with Besan & Rakth Chandan for Glowing Skin-100g,Face Wash and Cleanser
 2026-12-01,25584296,22,4950.0,13,23,13,FC-FW-MDPA-100,Nat Habit Masoor Dal Face Wash for Brightening Skin with Masoor and Moth Dal - 100g,Face Wash and Cleanser
 2026-12-01,25915234,3,1161.0,0,3,0,BC-BL-CID-250MY,Nat Habit Double Cocoa Moisturiser Body Cream With Cocoa & Milk For Soft Skin 250 g,Body Cream and Lotion
-2026-12-01,25915236,14,5250.0,0,16,0,BC-BL-RFR-250MY,Nat Habit Fig Rose Skin Malai Body Cream With Fig & Rose For Glowing Skin 250 ml,Body Cream and Lotion
+2026-12-01,25915236,13,4875.0,0,16,0,BC-BL-RFR-250MY,Nat Habit Fig Rose Skin Malai Body Cream With Fig & Rose For Glowing Skin 250 ml,Body Cream and Lotion
 2026-12-01,25915238,3,1065.0,0,3,0,BC-BL-MNS-250MY,Nat Habit Multi-Nut Omega 3 Moisturiser Body Cream With Almond & Walnut Skin Repair 250 ml,Body Cream and Lotion
 2026-12-01,25915240,1,322.0,0,1,0,BC-BL-AS-250MY,Nat Habit Fresh Whipped Body Lotion With Aloe Vera & Shea Butter For Smooth Skin 250 g,Body Cream and Lotion
 2026-12-01,25948202,1,334.0,0,2,0,FC-AC-OK-050MY,"Nat Habit Orange Kiwi Vit-C Face Gel for Brightening, Collagen Boost & UV Protection - 50g",Serum and Gel
@@ -121,7 +121,7 @@ date,style_id,units,revenue,fbm_units,gross_units,gross_fbm_units,seller_sku,sty
 2026-12-01,29957486,4,1184.19,0,4,0,HR-SH-AP-250,Nat Habit Aloe Peanut Daily Use Navdha Shampoo for Soft & Moisturized Hair - 250ml,Shampoo
 2026-12-01,29957487,6,1782.0,1,6,1,HR-SH-CB-250,"Nat Habit Castor Blackseed Navdha Shampoo for Shine, Moisture & Strong Hair - 250ml",Shampoo
 2026-12-01,29957489,62,18959.1,10,73,11,HR-SH-HB-250,Nat Habit Five Oil Fresh Hibiscus Shampoo for Frizzy & Dry Hair - 250ml,Shampoo
-2026-12-01,29957490,15,4455.0,9,17,9,HR-SH-TR-250,Nat Habit Tri-Leaf Rosemary Navadha Shampoo for Frizzy & Dry Hair - 250ml,Shampoo
+2026-12-01,29957490,14,4158.0,9,17,9,HR-SH-TR-250,Nat Habit Tri-Leaf Rosemary Navadha Shampoo for Frizzy & Dry Hair - 250ml,Shampoo
 2026-12-01,30348836,1,241.0,0,1,0,HR-CN-CC-150,Nat Habit Bio- Activated Fresh Nutri Curry Cider Conditioner for Soft & Shiny Hair- 150ml,Conditioner
 2026-12-01,30348838,1,246.0,0,2,0,HR-CN-TR-150,Nat Habit Bio-activated Fresh Nutri Conditioner for Hair Fall Control- 150ml,Conditioner
 2026-12-01,30348839,1,242.81,0,1,0,HR-CN-AP-150,Nat Habit Aloe Peanut Conditioner-150ml,Conditioner
@@ -137,7 +137,7 @@ date,style_id,units,revenue,fbm_units,gross_units,gross_fbm_units,seller_sku,sty
 2026-12-01,31700500,1,225.0,0,1,0,BA-PBO-VCO-100-MY,"Nat Habit 100% Pure Virgin Coconut Baby Oil with Vitamin E & Omega 3,6 - 100ml",Baby Body Oil
 2026-12-01,31950327,1,290.0,0,1,0,FC-ML-LMR-015,Nat Habit Pure Mukhalaya Lotus Marula Face Oil - 15 ml,Facial Oil
 2026-12-01,32476093,2,450.0,0,2,0,FC-FW-KMPA-100,Nat Habit Kali Miti Charcoal Deep Cleansing Face Wash For Anti-Pollution - 100 g,Face Wash and Cleanser
-2026-12-01,32563091,11,2475.0,0,11,0,HR-HIP-IP-85,Nat Habit HUFA Pigment Indigo Powder Natural Hair Color Dye 85g - Black,Hair Colour
+2026-12-01,32563091,10,2250.0,0,11,0,HR-HIP-IP-85,Nat Habit HUFA Pigment Indigo Powder Natural Hair Color Dye 85g - Black,Hair Colour
 2026-12-01,32563095,1,408.0,0,1,0,HR-HIP-IP-170,Nat Habit HUFA Pigment Indigo Powder Natural Hair Color Dye 170g - Black,Hair Colour
 2026-12-01,32570769,1,180.0,0,1,0,BA-TRO-HS-040,"Nat Habit Hingu Saunf Anti-Colic Tummy Roll-On For Relieving Gas, Bloating - 40 ml",Roll-Ons
 2026-12-01,32857900,4,1360.0,0,4,0,BA-BML-TC-200,Nat Habit Baby Malai Lotion With Tender Coconut For Deep Nourishment - 200 ml,Baby Lotions and Creams
@@ -151,14 +151,14 @@ date,style_id,units,revenue,fbm_units,gross_units,gross_fbm_units,seller_sku,sty
 2026-12-01,36454616,4,796.0,0,5,0,BC-CPS-NLHL2-125,Nat Habit Set Of 2 Cold Processed Himalayan Lavender Soap- 125 g Each,Soap
 2026-12-01,36454617,3,978.0,0,3,0,BC-CPS-NLHL4-125,Nat Habit Set Of 4 Cold Processed Himalayan Lavender Soap- 125 g Each,Soap
 2026-12-01,36454618,5,2495.0,0,5,0,BC-CPS-NLTB6-125,Nat Habit Set Of 6 Cold Processed Tomato Basil Soap- 125 g Each,Soap
-2026-12-01,36454620,12,2388.0,11,12,11,BC-CPS-NLTB2-125,Nat Habit Set Of 2 Cold Processed Tomato Basil Soap- 125 g Each,Soap
+2026-12-01,36454620,11,2189.0,10,12,11,BC-CPS-NLTB2-125,Nat Habit Set Of 2 Cold Processed Tomato Basil Soap- 125 g Each,Soap
 2026-12-01,36861821,1,631.0,0,1,0,HR-HE-RA2H-85,Nat Habit Set Of 3 Pigment Indigo Powder- 85 g & Henna Powder- 220 g Each,Hair Masks
 2026-12-01,38721870,5,3540.0,0,5,0,HB,Nat Habit Five Oil Hibiscus Navdha Shampoo-650 ml,Shampoo
 2026-12-01,38737189,2,892.0,0,3,0,HC,Nat Habit Set Of 2 Henna 220 g & Indigo Powder Hair Mask- 85 g Each,Hair Masks
 2026-12-01,43966032,7,2415.0,0,7,0,HR-SH-NB-250,Nat Habit Anti-Dandruff Neem Beracyl Navdha Shampoo - 250 ml,Shampoo
 2026-12-01,43966676,1,263.0,0,1,0,HR-CN-NG-150,Nat Habit Neem Green Tea Nutri-Conditioner For Dandruff-Stressed Hair - 150 ml,Conditioner
 2026-12-01,44496703,4,1696.0,0,4,0,FC-CWDM-FW-050,Nat Habit Fresh Whipped All-day Malai Spf Activated Moisturiser - 50 g,Day Cream
-2026-12-01,44514835,2,1916.0,0,2,0,HR-CB-HJSC-03,"Nat Habit Set Of 3 Hibiscus Hair Spray - 200 ml, Shampoo - 250 ml With Conditioner - 150ml",Hair Care Combo
+2026-12-01,44514835,1,958.0,0,2,0,HR-CB-HJSC-03,"Nat Habit Set Of 3 Hibiscus Hair Spray - 200 ml, Shampoo - 250 ml With Conditioner - 150ml",Hair Care Combo
 2026-12-01,44518871,1,939.0,0,1,0,HR-CB-RJSC-03,"Nat Habit Rosemary Hair Shampoo 250 ml ,Hair Conditioner 150 ml & Hair Spray 200 ml",Hair Care Combo
 2026-12-01,44534967,8,2264.0,0,9,0,HR-SH-ON-250,Nat Habit Anti Hair Fall Onion Shampoo - 250 ml,Shampoo
 2026-12-01,44697932,2,492.0,0,3,0,FC-HP-MM-200,Nat Habit Pure Multani Mitti Powder - 200 g,Mask and Peel
@@ -169,3 +169,176 @@ date,style_id,units,revenue,fbm_units,gross_units,gross_fbm_units,seller_sku,sty
 2026-12-01,46625824,3,1566.0,0,3,0,FC-FW-MDPA2-100,Nat Habit Set Of 2 Grandma's Youth Restore Masoor Dal Face Wash - 100 g Each,Face Wash and Cleanser
 2026-12-01,47634028,1,375.0,0,1,0,FC-HDDM-TR-050,Nat Habit 48HR Malai Moisturiser - 20-35Yrs - Hot Dry Weather,Day Cream
 2026-12-01,48631293,10,3980.0,0,11,0,FK-FW-BUPA-150,Nat Habit Brightening Ubtan Tikta Face Wash - 150 gm,Face Wash and Cleanser
+2026-12-02,19882878,8,1448.0,0,8,0,AC-KNC-WT-00,Nat Habit Kacchi Neem Handmade Wide Wooden Tooth Comb for Long Thick Hair,Hair Brush and Comb
+2026-12-02,19882880,22,3982.0,12,24,13,AC-KNC-DT-00,Nat Habit Kacchi Neem Dual Wooden Tooth Comb - Soaked in 17 Herbs & Oils for Frizz Control,Hair Brush and Comb
+2026-12-02,19882884,4,668.0,0,6,0,AC-KNC-NT-00,Nat Habit Kacchi Neem Fine Wooden Tooth Comb - Soaked in 17 Herbs & Oils for Hair Growth,Hair Brush and Comb
+2026-12-02,19882886,1,334.0,0,1,0,AC-KNC-DNT-02,Nat Habit 2pcs Kacchi Neem Wooden Comb - Soaked in 17 Herbs & Oils - Dual+ Fine Tooth Comb,Hair Brush and Comb
+2026-12-02,19882888,2,612.0,0,2,0,AC-KNC-DWT-02,Nat Habit 2Pcs Kacchi Neem Handmade Dual + Wide Wooden Tooth Comb for Long Thick Hair,Hair Brush and Comb
+2026-12-02,20077840,3,648.0,0,3,0,HR-NM-TL2-040,Nat Habit 2Pcs Crushed Tri-Leaf NutriMask Hair Mask for Smooth & Shine Hair - 40g each,Hair Masks
+2026-12-02,20077842,1,245.0,0,1,0,HR-NM-CS2-040,Nat Habit Set of 2 Curry Sesame Fresh Hair NutriMask For Grey Hair Control - 40g Each,Hair Masks
+2026-12-02,20077844,20,5680.0,0,22,0,HR-NM-HB3-040,Nat Habit 3Pcs Five Oil Hibiscus Nutri Hair Mask for Conditioning & Strengthening-40g each,Hair Masks
+2026-12-02,20077848,4,1136.0,0,4,0,HR-NM-CS3-040,Nat Habit Set of 3 Curry Sesame Fresh Hair NutriMask For Grey Hair Control - 40g Each,Hair Masks
+2026-12-02,20077852,2,592.0,0,3,0,HR-NM-TL3-040,"Nat Habit 3 Pcs Tri-Leaf Rosemary Nutri Hair Mask for Hairfall, Smooth & Shine Hair - 40g",Hair Masks
+2026-12-02,20077854,2,490.0,0,2,0,HR-NM-HB2-040,Nat Habit 2Pcs Five Oil Hibiscus NutriMask Hair Mask for Smooth & Shine Hair - 40g each,Hair Masks
+2026-12-02,20077856,3,750.0,0,3,0,HR-NM-NB3-040,Nat Habit Set of 3 Neem  Bhringraj Blend Hair NutriMask For Anti-Dandruff - 40g Each,Hair Masks
+2026-12-02,20183306,2,914.0,0,2,0,FC-FL-GU3-100,Nat Habit 3Pcs 100% Pure Gulab Jal Rose Water for Pore Reduction & Acne Control-100ml each,Toner
+2026-12-02,20183310,8,1464.0,0,8,0,FC-FL-GU-100,Nat Habit 100% Pure Gulab Jal Rose Water for Pore Reduction & Hydration - 100ml,Toner
+2026-12-02,20185580,1,156.0,0,1,0,BC-CPS-TO-125,Nat Habit Turmeric & Oats Healing Cold Processed Soap-125 g,Soap
+2026-12-02,20185584,2,312.0,0,3,0,BC-CPS-SS-125,Nat Habit Sandalwood Soothing Cold Processed Soap-125 g,Soap
+2026-12-02,20185586,1,308.0,0,1,0,BC-CPS-TO2-125,Nat Habit 2Pcs Healing Turmeric-Oats Bath Soap for Tan & Scar Removal - 125g each,Soap
+2026-12-02,20185588,1,156.0,0,1,0,BC-CPS-DC-125,Nat Habit Charcoal Detox Cold Processed Soap-125 g,Soap
+2026-12-02,20185590,1,156.0,0,1,0,BC-CPS-MR-125,Nat Habit Cold Processed Brightening Milk Rosehip Soap with Mango Butter - 125 g,Soap
+2026-12-02,20185592,3,468.0,0,3,0,BC-CPS-NB-125,Nat Habit Sacred Neem Basil Cold Processed Soap 125 g,Soap
+2026-12-02,20185594,1,308.0,0,1,0,BC-CPS-MR2-125,Nat Habit Set of 2 Milk  Rosehip Brightening Cold Processed Soap-125 g (Each),Soap
+2026-12-02,20186054,1,251.0,0,1,0,HR-SHO-TL-100,Nat Habit Tri-Leaf Summer Dasabuti Hair Oil - Hair Fall Control & Ayurvedic Herbal - 100ml,Hair Oil
+2026-12-02,20186060,4,1804.0,0,4,0,HR-SHO-CS-200,Nat Habit Curry Sesame Summer Dasabuti Hair Oil with 15 Herbs for Oily & Curly Hair- 200ml,Hair Oil
+2026-12-02,20186064,1,409.0,0,1,0,HR-SHO-TL-200,Nat Habit TriLeaf Summer Dasabuti Hair Oil for Hair Fall Control & Growth - 200ml,Hair Oil
+2026-12-02,20186070,2,542.0,0,3,0,HR-SHO-CS-100,Nat Habit Curry Sesame Summer Dasabuti Grey Hair Control Oil - 100ml,Hair Oil
+2026-12-02,20186072,6,1818.0,2,7,2,HR-SHO-HA-100,Nat Habit Hibiscus Amla Summer Dasabuti Hair Oil for Hair Growth & Fall Control - 100ml,Hair Oil
+2026-12-02,20186078,2,932.0,0,2,0,HR-SHO-HA-200,Nat Habit Hibiscus Amla Summer Dasabuti Hair Oil for Hair Growth & Fall Control - 200ml,Hair Oil
+2026-12-02,20187192,0,0.0,0,1,0,HR-HB-HB-025,Nat Habit Men Hibiscus Black Seed Post-Wash Balm 25 ml,Hair Gels and Wax
+2026-12-02,20187194,3,702.0,0,3,0,HR-HB-AM-025,Nat Habit Almond Marula Post-Wash Hair Balm for Split Ends & Conditioning - 25 ml,Hair Gels and Wax
+2026-12-02,20187196,26,6734.0,1,27,1,HR-HB-AG-025,"Nat Habit Argan Grapeseed Hair Balm for Split Ends, Smoothening & Conditioning - 25ml",Hair Gels and Wax
+2026-12-02,20188028,1,185.0,0,1,0,LP-LB-BG-010,Nat Habit Men Black Grape Fresh Infused Lip Butter with Ghee  Honey - 8g,Lip Balm
+2026-12-02,20188034,9,2106.0,0,9,0,LP-LB-BC-010,Nat Habit Beetroot Lip Butter with Desi Ghee & Honey for Natural Pink Lips - 8g,Lip Balm
+2026-12-02,20188036,4,888.0,0,4,0,LP-LB-PR-010,Nat Habit Pomegranate Rose Lip Balm - Desi Ghee & Honey for Pigmentation & Chapped Lip-8g,Lip Balm
+2026-12-02,20188040,1,222.0,0,2,0,LP-LB-KH-010,Nat Habit Kokum Honey Fresh Infused Lip Butter with Ghee  Honey - 8g,Lip Balm
+2026-12-02,20188412,1,233.0,0,1,0,FC-DU-DR2-040,Nat Habit Set of 2 Delicate Rose Fresh Daily Ubtan 40 g (Each),Mask and Peel
+2026-12-02,20188636,3,927.0,0,3,0,BA-SHO-BM-110,Nat Habit Summer Dasabuti Baby Hair Scalp Oil with Desi Cow Ghee - 110 ml,Baby Hair Oil
+2026-12-02,20188640,1,335.0,0,1,0,BA-SMA-BN-100,Nat Habit Pure Maahu Baby Body Massage Oil for Bone Development - 100 ml,Baby Body Oil
+2026-12-02,20189028,4,1676.0,0,5,0,FC-ML-STR-030,Nat Habit Pure Saffron Tuberose Mukhalaya for Prime Radiance Glow 30 ml,Facial Oil
+2026-12-02,20189034,5,1990.0,0,5,0,FC-ML-TRH-030,Nat Habit Turmeric Rosehip Mukhalaya Face Oil for Natural Face Care & Blemish Control-30ml,Facial Oil
+2026-12-02,20189036,1,359.0,0,1,0,FC-ML-WAR-030,Nat Habit Deep Nourishment Pure Walnut Anaar Mukhalaya for Dry Skin 30 ml,Facial Oil
+2026-12-02,20190530,1,408.0,0,1,0,BC-MA-TA-200,Nat Habit Pure Maahu Tulsi Ashwagandha Body Massage Oil for Stress Relief - 200 ml,Massage Oils
+2026-12-02,20190884,5,1335.0,0,5,0,EC-UE-PN-009,Nat Habit Pure Netraa Under Eye Serum with Vitamin C-E & Retinol for Dark Circles - 9.2ml,Under Eye Creams and Serums
+2026-12-02,20191168,8,1952.0,0,8,0,BC-CP-CA-200,Nat Habit Cold Pressed 100% Pure Castor Oil with Vitamin E & Omega-6 for Skin & Hair-200ml,Hair Oil
+2026-12-02,20191170,1,435.0,0,1,0,BC-CP-AR-030,Nat Habit 100% Pure Cold Pressed Argan Body Oil to Prevents Stretch Marks - 30 ml,Massage Oils
+2026-12-02,20191172,4,1016.0,0,4,0,BC-CP-SE-200,Nat Habit Cold Pressed 100% Pure Sesame Oil for Skin & Hair Zero Preservatives - 200ml,Massage Oils
+2026-12-02,20191174,1,586.0,0,1,0,BC-CP-AL-100,Nat Habit 100% Pure Cold Pressed Almond Body Oil for Deep Moisturisation - 100 ml,Massage Oils
+2026-12-02,20191180,1,301.0,0,1,0,BC-CP-WA-030,Nat Habit 100% Pure Cold Pressed Walnut Body Oil for Deep Moisturisation - 30 ml,Massage Oils
+2026-12-02,20191186,2,526.0,0,2,0,BC-CP-JO-030,Nat Habit 100% Pure Cold Pressed Jojoba Body Oil for Skin Moisturisation - 30 ml,Massage Oils
+2026-12-02,20191188,3,726.0,0,5,0,BC-CP-VC-100,Nat Habit 100% Pure Cold Pressed Virgin Coconut Oil for Deep Moisturisation - 100 ml,Hair Oil
+2026-12-02,20191804,2,594.0,0,3,0,BC-EO-RM-015,"Nat Habit Rosemary Essential Oil for Hair Growth, Hair Fall Control Serum - 15ml",Massage Oils
+2026-12-02,20469790,2,330.0,0,2,0,AC-PFR-PS-00,Nat Habit Original Pumice Stone Callus Remover Foot Scrubber Exfoliates Dead Skin,Cleansing Tools and Massagers
+2026-12-02,20470060,6,1194.0,0,6,0,AC-SDL-LO2-00,Nat Habit Set of 2 Natural Sun-Dried Loofah Body Sponge & Scrubber for Exfoliation,Loofah Sponges and Brushes
+2026-12-02,20470434,1,320.0,0,1,0,HR-MJ-GT-200,Nat Habit Hibiscus Hair Jal Post-Wash Serum Spray-200ML,Hair Serum
+2026-12-02,20470436,1,320.0,0,1,0,HR-MJ-CH-200,Nat Habit Methi Hair Jal Post-Wash Serum Spray-200ml,Hair Serum
+2026-12-02,20470438,4,1280.0,0,4,0,HR-MJ-RM-200,Nat Habit Rosemary Hair Jal- 200ml,Hair Serum
+2026-12-02,20470744,3,600.0,0,4,0,FC-KL-TK-040,Nat Habit Fresh Tamarind Kasturi Ksheer Face Mask for Detan & Brightening - 90g,Mask and Peel
+2026-12-02,20470748,2,418.0,0,2,0,FC-KL-OK-040,Nat Habit Orange Kalonji Face Mask for Pigmentation & Blemish Control - 40g,Mask and Peel
+2026-12-02,20470754,1,200.0,0,1,0,FC-KL-NA-040,Nat Habit Fresh Ksheer Lepa Neem Ajwain Face Mask 40gm,Mask and Peel
+2026-12-02,21304872,1,335.0,0,1,0,BA-WMA-BS-100,Nat Habit Baby Winter Maahu Oil 100ml,Baby Body Oil
+2026-12-02,21304878,6,1854.0,0,6,0,BA-WHO-BM-110,Nat Habit Brahmi Matsyakshi Winter Baby Hair & Scalp Oil for Healthy Growth - 110ml,Baby Hair Oil
+2026-12-02,21304902,1,251.0,0,1,0,HR-HO-NB-100,Nat Habit Neem Bhringraj Winter Dasabuti Hair Oil for Anti Dandruff - 100 ml,Hair Oil
+2026-12-02,21304906,12,3360.0,0,12,0,HR-HO-HA-100,Nat Habit Hibiscus Amla Winter Dasabuti Hair Oil for Hair Growth & Thickness - 100ml,Hair Oil
+2026-12-02,21304910,1,271.0,0,1,0,HR-HO-CS-100,Nat Habit Curry Sesame Winter Dasabuti Hair Oil with 15 Herbs for Oily & Curly Hair- 100ml,Hair Oil
+2026-12-02,21304912,6,1506.0,0,6,0,HR-HO-TL-100,"Nat Habit Tri-Leaf Winter Dasabuti Hair Oil, Hair Fall Control, Ayurvedic Herbal - 100ml",Hair Oil
+2026-12-02,21930732,5,1675.0,0,5,0,FC-FL-GU2-100,Nat Habit 2Pcs 100% Pure Gulab Jal Rose Water for Pore Reduction & Hydration - 100ml each,Toner
+2026-12-02,21932478,1,430.0,0,1,0,LP-LB-BC2-010,Nat Habit 2Pcs Beetroot Lip Butter with Desi Ghee & Honey for Natural Pink Lips 16g,Lip Balm
+2026-12-02,21968006,4,700.0,0,4,0,BC-HM-MCY-025,Nat Habit Mango Cinnamon Youth Anti Aging Spots Fresh  Wrinkle Whipped Hand Malai - 30 ml,Hand Cream
+2026-12-02,21968010,2,366.0,0,2,0,BC-HM-TRL-025,Nat Habit Tucuma Rose Light Skin Clarity  Brightening Fresh Whipped Hand Malai - 30 ml,Hand Cream
+2026-12-02,22006442,1,319.0,0,1,0,BC-HM-4BM2-025,Nat Habit Set of 2 4 Butter Mush Fresh Whipped Hand Malai Cream - 30 ml Each,Hand Cream
+2026-12-02,22006444,1,304.0,0,1,0,BC-HM-TRL2-025,Nat Habit Set of 2 Tucuma Rose Light Fresh Whipped Hand Malai - 30 ml Each,Hand Cream
+2026-12-02,22006446,6,1692.0,0,6,0,BC-HM-BVE2-025,Nat Habit Set of 2 Berry Vanilla Elastin Fresh Whipped Hand Malai - 30 ml Each,Hand Cream
+2026-12-02,22017968,5,1485.0,0,5,0,FC-DM-PG-030,Nat Habit Turmeric Face Malai Cream for Glow & Pigmentation with Nutmeg - 30g,Day Cream
+2026-12-02,22017970,2,594.0,0,2,0,FC-DM-NR-030,Nat Habit Ayurvedic Coco Mogra Night Face Malai Cream with Vitamin E for Anti-Aging - 30g,Night Cream
+2026-12-02,22017972,1,280.0,0,1,0,FC-DM-DP-030,Nat Habit Honey Multinut All Day Face Malai For Dry  Peeling Skin - 30gm,Day Cream
+2026-12-02,22036200,0,0.0,0,1,0,FC-KL-TK2-040,Nat Habit 2Pcs Fresh Tamarind Kasturi Ksheer Face Mask for Detan & Brightening - 40g Each,Mask and Peel
+2026-12-02,22036206,3,1179.0,0,3,0,FC-KL-FM2-040,Nat Habit Set Of 2 Flaxseed Manjistha Fresh Ksheer Lepa - 40 g Each,Mask and Peel
+2026-12-02,22048752,50,16850.0,0,55,0,HR-HE-RA2-250MY,Nat Habit 2Pcs Ready-To-Apply Henna Paste with Black Tea & Herbs 220g each - Rich Brown,Hair Colour
+2026-12-02,22158104,1,301.0,0,1,0,FC-CWDM-FW-030,Nat Habit Flax Walnut Malai Face Moisturizer with Vit E-C & Omega+ for Winters - 30g,Day Cream
+2026-12-02,22158110,1,275.0,0,1,0,FC-CWDM-BT-030,Nat Habit Fresh Whipped All Day Malai Moisturizer with Blackseed & Tulsi - 30 g,Day Cream
+2026-12-02,22158112,2,594.0,0,2,0,FC-HHDM-FC-030,Nat Habit Fresh Whipped All Day Malai Moisturizer with Flax  Carrot - 30 g,Day Cream
+2026-12-02,22158114,1,270.0,0,1,0,FC-HDDM-PT-030,Nat Habit Fresh Whipped All Day Malai Moisturizer with Pomegranate Tulsi - 30 g,Day Cream
+2026-12-02,22158116,1,284.0,0,1,0,FC-CWDM-TP-030,Nat Habit Fresh Whipped All Day Malai Moisturizer with Tomato & Patchouli - 30 g,Day Cream
+2026-12-02,22158120,1,280.0,0,1,0,FC-HHDM-TV-030,Nat Habit Fresh Whipped All Day Malai Moisturizer with Tomato  Vetiver - 30 g,Day Cream
+2026-12-02,22173746,2,564.0,0,2,0,BC-HM-LMG2-025,Nat Habit Set Of 2 Lemon Moringa Fresh Whipped Hand Malai For Tan  30 ml Each,Hand Cream
+2026-12-02,22173748,4,668.0,0,5,0,BC-HM-LMG-025,Nat Habit Lemon Moringa Hand Cream with Shea Butter Moisturizes & Reduces Tan - 30ml,Hand Cream
+2026-12-02,22185992,9,5193.0,0,9,0,HR-HE-RA4-250,Nat Habit 4Pcs Ready-To-Apply Henna Paste with Black Tea & Herbs 220g each - Rich Brown,Hair Colour
+2026-12-02,22185994,2,942.0,0,3,0,HR-HE-RA3-250,Nat Habit 3Pcs Ready-To-Apply Henna Paste with Black Tea & Herbs 220g each - Rich Brown,Hair Colour
+2026-12-02,22195264,1,184.0,0,1,0,FC-EM-CN2-025,Nat Habit Set of 2 Fresh Exfoliating Mura Face Exfoliator with Cinnamon - 25 g Each,Face Scrub and Exfoliator
+2026-12-02,22195266,1,184.0,0,1,0,FC-EM-PC2-025,Nat Habit Set of 2 Fresh Exfoliating Mura Face Exfoliator with Pumpkin Clay Magic-25g Each,Face Scrub and Exfoliator
+2026-12-02,22228524,4,1224.0,0,5,0,BC-SM-CID-120,Nat Habit Double Cocoa Body Butter Body Moisturization Dry Repair - 120 ml,Body Butter
+2026-12-02,22228532,3,867.0,0,3,0,BC-SM-RFR-120,Nat Habit Fig Rose Prima Light Body Butter Body Moisturisation Skin Brightening - 120ml,Body Butter
+2026-12-02,22267350,2,384.0,0,2,0,BA-BP-SC-150,Nat Habit Talc Free Natural Kusha Baby Powder with Shwet Chandan-Eco Friendly Pack - 150g,Baby Powder
+2026-12-02,22295988,1,418.0,0,1,0,BC-SM-MNS-200,Nat Habit Multi-Nut Shea Omega-3 Fresh Whipped Skin Malai Body Butter - 200 ml,Body Butter
+2026-12-02,22295992,1,289.0,0,2,0,BC-SM-MNS-120,Nat Habit Multi-Nut Shea Omega-3 Fresh Whipped Skin Malai Body Butter - 120 ml,Body Butter
+2026-12-02,22295996,3,1323.0,0,3,0,BC-SM-CID-200,Nat Habit Double Cocoa Intense Derma Care Fresh Whipped Skin Malai Body Butter - 200 ml,Body Butter
+2026-12-02,22295998,2,836.0,0,2,0,BC-SM-RFR-200,Nat Habit Fig Rose Primalight Skin Cold Cream for Skin Brightening & 24 HR Moisture- 200ml,Body Butter
+2026-12-02,22554258,1,423.0,0,1,0,CB-KNC-WNBO-02,Nat Habit Set Of Wide Tooth kacchi Comb  Neem Bhringraj Dasabuti Hair Oil,Hair Care Combo
+2026-12-02,22583762,1,342.0,0,1,0,FC-HG-PA2-080,Nat Habit Set of 2 Fresh Pure Aloe Cucumber Cooling Face Gel - 160g,Serum and Gel
+2026-12-02,22625478,4,1204.0,0,4,0,AC-SDL-LO4-00,Nat Habit 4Pcs Natural Sun-Dried Loofah Body Sponge & Scrubber for Exfoliation - Beige,Loofah Sponges and Brushes
+2026-12-02,22675832,3,702.0,0,3,0,BC-PO-AL-50,"Nat Habit Pure Rogan Badam Almond Oil for Hair Fall, Hair Growth & Skin Care - 50ml",Hair Oil
+2026-12-02,22675836,10,1880.0,0,11,0,BC-PO-CO-200,Nat Habit Non-Refined LLP-Free Pure Coconut Oil - 200ml,Hair Oil
+2026-12-02,22788616,1,469.0,0,1,0,BA-PBO-AL-100,"Nat Habit Pure Almond Baby Oil Enriched with Vit E  Omega-3, 6 - 100ml",Baby Body Oil
+2026-12-02,24264040,1,225.0,0,1,0,FC-FW-PBCR-100,Nat Habit Tikta Purifying Bitter Milk Cream Face Wash with Milk+Karvela+Cashew - 100 g,Face Wash and Cleanser
+2026-12-02,24264042,7,1554.0,5,7,5,FC-FW-MVGL-100,Nat Habit Tikta Moringa Vitamin C Gel Face Wash with Orange  Amla - 100g,Face Wash and Cleanser
+2026-12-02,24264044,9,2025.0,0,9,0,FC-FW-MVCR-100,Nat Habit Moringa Vitamin-C Natural Face Wash for Pimple & Oil Control - 100g,Face Wash and Cleanser
+2026-12-02,24265124,11,2618.0,5,12,5,FC-FW-BNGL-100,Nat Habit Anti Acne Facewash - 100g,Face Wash and Cleanser
+2026-12-02,25219186,3,600.0,0,3,0,FC-FW-RCGL-100,Nat Habit Men's Brightening & Oil Balance Tikta Face Wash - 100 g,Face Wash and Cleanser
+2026-12-02,25224054,24,3384.0,12,25,13,AC-KNC-WTSS-00,Nat Habit Kacchi Neem Wide Wooden Tooth Comb - Soaked in 17 Herbs & Oils for Hair Growth,Hair Brush and Comb
+2026-12-02,25224056,1,167.0,0,1,0,AC-KNC-WTSL-00,Nat Habit Kacchi Neem Large Wide Wooden Tooth Comb - Soaked in 17 Herbs & Oils - Beige,Hair Brush and Comb
+2026-12-02,25224058,1,167.0,0,1,0,AC-KNC-FTSL-00,Nat Habit Kacchi Neem Large Fine Wooden Tooth Comb - Soaked in 17 Herbs & Oils - Beige,Hair Brush and Comb
+2026-12-02,25224062,5,705.0,0,5,0,AC-KNC-WTB-00,Nat Habit Kacchi Neem Handmade Wooden Wide Tooth Bounce Comb for Long Thick Hair,Hair Brush and Comb
+2026-12-02,25247830,66,11484.0,0,72,0,HR-HE-RT2-060,Nat Habit 2Pcs Root Touch Up Henna with Black Tea & Herbs 60g each - Rich Brown,Hair Colour
+2026-12-02,25584294,185,45165.0,93,200,98,FC-FW-BUPA-100,Nat Habit Brightening Ubtan Face Wash with Besan & Rakth Chandan for Glowing Skin-100g,Face Wash and Cleanser
+2026-12-02,25584296,21,4725.0,6,25,6,FC-FW-MDPA-100,Nat Habit Masoor Dal Face Wash for Brightening Skin with Masoor and Moth Dal - 100g,Face Wash and Cleanser
+2026-12-02,25915234,1,381.0,0,1,0,BC-BL-CID-250MY,Nat Habit Double Cocoa Moisturiser Body Cream With Cocoa & Milk For Soft Skin 250 g,Body Cream and Lotion
+2026-12-02,25915236,18,6750.0,0,19,0,BC-BL-RFR-250MY,Nat Habit Fig Rose Skin Malai Body Cream With Fig & Rose For Glowing Skin 250 ml,Body Cream and Lotion
+2026-12-02,25915238,2,730.0,0,2,0,BC-BL-MNS-250MY,Nat Habit Multi-Nut Omega 3 Moisturiser Body Cream With Almond & Walnut Skin Repair 250 ml,Body Cream and Lotion
+2026-12-02,25915240,3,966.0,0,3,0,BC-BL-AS-250MY,Nat Habit Fresh Whipped Body Lotion With Aloe Vera & Shea Butter For Smooth Skin 250 g,Body Cream and Lotion
+2026-12-02,25948202,1,334.0,0,1,0,FC-AC-OK-050MY,"Nat Habit Orange Kiwi Vit-C Face Gel for Brightening, Collagen Boost & UV Protection - 50g",Serum and Gel
+2026-12-02,25948204,1,359.0,0,1,0,FC-AC-AC-050MY,Nat Habit Active Hydra Lift Gel With Aloe Cactus - 50g,Serum and Gel
+2026-12-02,29552338,1,455.0,0,1,0,CB-KNC-SSL-02,Nat Habit Set Of 2 Fine Tooth & Wide Tooth Kacchi Neem Combs,Hair Brush and Comb
+2026-12-02,29552342,1,472.0,0,1,0,CB-KNC-DTRA-02,Nat Habit Set Of 2 Neem Kacchi Comb & Ready To Apply Henna Paste - 250 gm,Hair Care Combo
+2026-12-02,29552344,1,375.0,0,1,0,CB-KNC-BPDT-03,Nat Habit 3Pcs Kacchi Neem Dual + Bounce + Pocket Wooden Teeth Comb for Long Hairs,Hair Brush and Comb
+2026-12-02,29957486,3,891.0,0,3,0,HR-SH-AP-250,Nat Habit Aloe Peanut Daily Use Navdha Shampoo for Soft & Moisturized Hair - 250ml,Shampoo
+2026-12-02,29957487,4,1180.38,0,4,0,HR-SH-CB-250,"Nat Habit Castor Blackseed Navdha Shampoo for Shine, Moisture & Strong Hair - 250ml",Shampoo
+2026-12-02,29957488,1,292.0,0,1,0,HR-SH-CC-250,"Nat Habit Curry Cider Navdha Shampoo for Shine, Moisture Strong Hair & 250ml",Shampoo
+2026-12-02,29957489,62,18954.8,5,69,5,HR-SH-HB-250,Nat Habit Five Oil Fresh Hibiscus Shampoo for Frizzy & Dry Hair - 250ml,Shampoo
+2026-12-02,29957490,19,5635.38,13,20,14,HR-SH-TR-250,Nat Habit Tri-Leaf Rosemary Navadha Shampoo for Frizzy & Dry Hair - 250ml,Shampoo
+2026-12-02,30348836,1,241.0,0,1,0,HR-CN-CC-150,Nat Habit Bio- Activated Fresh Nutri Curry Cider Conditioner for Soft & Shiny Hair- 150ml,Conditioner
+2026-12-02,30348838,4,977.62,1,4,1,HR-CN-TR-150,Nat Habit Bio-activated Fresh Nutri Conditioner for Hair Fall Control- 150ml,Conditioner
+2026-12-02,30348840,5,1260.2,1,5,1,HR-CN-HB-150,Nat Habit Five Oil Hibiscus Conditioner for Smooth Lush & Frizz-Free Hair - 150ml,Conditioner
+2026-12-02,30348841,2,485.62,0,2,0,HR-CN-CB-150,Nat Habit Bio Activated Fresh Nutri Conditioner With Castor & Curd - 150ml,Conditioner
+2026-12-02,30856885,3,441.0,0,3,0,HR-PHO-SB-050,"Nat Habit Post Henna Stain Boost Oil for Darkening, Nourishment & Shine - 50ml",Hair Oil
+2026-12-02,31622843,1,393.0,0,1,0,BC-CP-JO-050,Nat Habit Pure Cold Pressed Jojoba Oil With Vitamin E - 50 ml,Massage Oils
+2026-12-02,31678052,1,405.0,0,1,0,BC-CP-RH-030,Nat Habit 100% Pure Cold Pressed Rosehip Oil - 30ml,Facial Oil
+2026-12-02,31678055,1,1618.0,0,1,0,FC-CM-CKM-015,Nat Habit Classical Kumkumadi Mukhalaya Face Oil with 25 Herbs - 15ml,Facial Oil
+2026-12-02,31694660,2,576.0,0,2,0,FC-ML-WAR-015,Nat Habit Walnut Anaar Mukhalaya Face Oil - 15ml,Facial Oil
+2026-12-02,31694664,3,897.0,0,3,0,FC-ML-TRH-015,Nat Habit Mukhalaya Turmeric Rosehip Facial Oil - 15ml,Facial Oil
+2026-12-02,31700500,1,225.0,0,1,0,BA-PBO-VCO-100-MY,"Nat Habit 100% Pure Virgin Coconut Baby Oil with Vitamin E & Omega 3,6 - 100ml",Baby Body Oil
+2026-12-02,32563091,10,2250.0,0,10,0,HR-HIP-IP-85,Nat Habit HUFA Pigment Indigo Powder Natural Hair Color Dye 85g - Black,Hair Colour
+2026-12-02,32563092,1,1297.0,0,1,0,HR-HIP-IP-500,Nat Habit HUFA Pigment Indigo Powder Natural Hair Color Dye 500g - Black,Hair Colour
+2026-12-02,32563095,4,1632.0,0,4,0,HR-HIP-IP-170,Nat Habit HUFA Pigment Indigo Powder Natural Hair Color Dye 170g - Black,Hair Colour
+2026-12-02,32570769,1,180.0,0,1,0,BA-TRO-HS-040,"Nat Habit Hingu Saunf Anti-Colic Tummy Roll-On For Relieving Gas, Bloating - 40 ml",Roll-Ons
+2026-12-02,32829302,1,516.0,0,1,0,HR-HE-RASB-03-N,Nat Habit 2 Pcs Ready-To-Apply Henna & Post Henna Stain Boost Oil- 50 ml,Hair Oil
+2026-12-02,32857902,2,714.0,0,2,0,BA-BML-AD-200,Nat Habit Baby Malai Lotion With Almond & Date For Deep Nourishment - 200 ml,Baby Lotions and Creams
+2026-12-02,32857903,1,406.0,0,1,0,BA-BM-TC-120,Nat Habit Baby Malai Lotion With Tender Coconut For Ultra-Nourishing - 200 ml,Baby Lotions and Creams
+2026-12-02,32906223,1,204.0,0,1,0,FC-HG-PA-080,Nat Habit Fresh Pure Aloe Vera Cooling Gel - 80 g,Serum and Gel
+2026-12-02,32906226,1,225.0,0,1,0,FC-HG-BT-080,Nat Habit Fresh Beetroot Tomato Vit-A Face Gel - 80g,Serum and Gel
+2026-12-02,32906227,2,470.0,0,2,0,FC-HG-OV-080,Nat Habit Fresh Olive Vit-E Hydration Aging Protection Night Gel - 80 g,Serum and Gel
+2026-12-02,32906228,3,705.0,0,3,0,FC-HG-OK-080,Nat Habit Orange Kiwi Vitamin C Face Gel For Collagen Boost - 80 g,Serum and Gel
+2026-12-02,33623194,5,1450.0,0,5,0,HR-AHO-OA-100,Nat Habit Dasabuti Hair Oil With Vitamin E - 100 ml,Hair Oil
+2026-12-02,33688609,1,290.0,0,1,0,BA-FM-MNO-075,Nat Habit Baby Face Malai With Multi-Nut Oats & Vitamin E Body Lotion - 75 g,Baby Lotions and Creams
+2026-12-02,36454615,0,0.0,0,1,0,BC-CPS-NLHL6-125,Nat Habit Set Of 6 Healing Ritual Cold Processed Himalayan Lavender Soaps - 125g Each,Soap
+2026-12-02,36454616,5,995.0,0,5,0,BC-CPS-NLHL2-125,Nat Habit Set Of 2 Cold Processed Himalayan Lavender Soap- 125 g Each,Soap
+2026-12-02,36454619,2,718.0,0,2,0,BC-CPS-NLTB4-125,Nat Habit Set Of 4 Cold Processed Tomato Basil Soap- 125 g Each,Soap
+2026-12-02,36454620,7,1393.0,6,7,6,BC-CPS-NLTB2-125,Nat Habit Set Of 2 Cold Processed Tomato Basil Soap- 125 g Each,Soap
+2026-12-02,36861821,3,1893.0,0,3,0,HR-HE-RA2H-85,Nat Habit Set Of 3 Pigment Indigo Powder- 85 g & Henna Powder- 220 g Each,Hair Masks
+2026-12-02,36938665,1,398.0,0,1,0,BA-BM-AD-120-M,Nat Habit Almond & Date Baby Malai For Skin Nourishment - 120 ml,Baby Lotions and Creams
+2026-12-02,38721870,1,708.0,0,2,0,HB,Nat Habit Five Oil Hibiscus Navdha Shampoo-650 ml,Shampoo
+2026-12-02,38721871,1,689.0,0,1,0,TR,Nat Habit Tri-Leaf Rosemary Navdha Shampoo-650 ml,Shampoo
+2026-12-02,43966032,16,5520.0,0,17,0,HR-SH-NB-250,Nat Habit Anti-Dandruff Neem Beracyl Navdha Shampoo - 250 ml,Shampoo
+2026-12-02,43966676,2,526.0,0,2,0,HR-CN-NG-150,Nat Habit Neem Green Tea Nutri-Conditioner For Dandruff-Stressed Hair - 150 ml,Conditioner
+2026-12-02,44496703,2,848.0,0,2,0,FC-CWDM-FW-050,Nat Habit Fresh Whipped All-day Malai Spf Activated Moisturiser - 50 g,Day Cream
+2026-12-02,44514835,5,4790.0,0,5,0,HR-CB-HJSC-03,"Nat Habit Set Of 3 Hibiscus Hair Spray - 200 ml, Shampoo - 250 ml With Conditioner - 150ml",Hair Care Combo
+2026-12-02,44534967,8,2264.0,0,9,0,HR-SH-ON-250,Nat Habit Anti Hair Fall Onion Shampoo - 250 ml,Shampoo
+2026-12-02,44693409,1,283.0,0,1,0,FC-HP-AHP-125,Nat Habit Pure Amla Powder - 100 g,Hair Masks
+2026-12-02,44696049,1,378.0,0,1,0,FC-HP-HHP-100,Nat Habit Pure Hibiscus Powder - 100 g,Hair Masks
+2026-12-02,44697932,1,246.0,0,1,0,FC-HP-MM-200,Nat Habit Pure Multani Mitti Powder - 200 g,Mask and Peel
+2026-12-02,45383808,12,6264.0,2,13,2,FC-FW-BUPA2-100,Nat Habit Set Of 2 Brightening Ubtan Tikta Face Wash - 100 g Each,Face Wash and Cleanser
+2026-12-02,45529079,3,1815.0,0,4,0,FC-CB-BUPG-02,Nat Habit Set Of 2 De-tan Ubtan Facewash - 100 g & Face Malai Moisturiser - 30 g,Skin Care Combo
+2026-12-02,45894497,3,1200.0,0,3,0,FC-CWDM-TP-050,Nat Habit Tomato Patchouli Vit-BEC - 48 Hr Moisturization Face Malai - 50 g,Day Cream
+2026-12-02,47634028,2,750.0,0,2,0,FC-HDDM-TR-050,Nat Habit 48HR Malai Moisturiser - 20-35Yrs - Hot Dry Weather,Day Cream
+2026-12-02,48631293,11,4378.0,0,11,0,FK-FW-BUPA-150,Nat Habit Brightening Ubtan Tikta Face Wash - 150 gm,Face Wash and Cleanser
