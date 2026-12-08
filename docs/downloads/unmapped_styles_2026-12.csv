@@ -1,12 +1,14 @@
 ﻿NH SKU,Style ID,Seller SKU,Style name,Article type,Issue,Orders (net),Revenue,First order,Last order
-FK-FW-BUPA-150,48631293,FK-FW-BUPA-150,Nat Habit Brightening Ubtan Tikta Face Wash - 150 gm,Face Wash and Cleanser,NH SKU not in plan,60,23880.0,2026-12-01,2026-12-06
-LP-LB-BST-010,48890226,LP-LB-BST-010,Nat Habit Beetroot Squalane Vit-E Lip Butter - 10 g,Lip Balm,NH SKU not in plan,6,2112.0,2026-12-04,2026-12-06
-LP-LB-PRT-010,48890231,LP-LB-PRT-010,Nat Habit Pomegranate Rosehip Vit-E Lip Butter - 10 g,Lip Balm,NH SKU not in plan,3,1056.0,2026-12-05,2026-12-06
-CB-KNC-WHBN-03,22554256,CB-KNC-WHBN-03,Nat Habit Hair Combo- Kacchi Neem Comb & 2Pcs Five Oil Hibiscus Nutri Mask for Smoothening,Hair Masks,NH SKU not in plan,2,752.0,2026-12-06,2026-12-06
+FK-FW-BUPA-150,48631293,FK-FW-BUPA-150,Nat Habit Brightening Ubtan Tikta Face Wash - 150 gm,Face Wash and Cleanser,NH SKU not in plan,69,27462.0,2026-12-01,2026-12-07
+LP-LB-BST-010,48890226,LP-LB-BST-010,Nat Habit Beetroot Squalane Vit-E Lip Butter - 10 g,Lip Balm,NH SKU not in plan,5,1760.0,2026-12-04,2026-12-07
+LP-LB-PRT-010,48890231,LP-LB-PRT-010,Nat Habit Pomegranate Rosehip Vit-E Lip Butter - 10 g,Lip Balm,NH SKU not in plan,5,1760.0,2026-12-05,2026-12-07
+CB-KNC-WHBN-03,22554256,CB-KNC-WHBN-03,Nat Habit Hair Combo- Kacchi Neem Comb & 2Pcs Five Oil Hibiscus Nutri Mask for Smoothening,Hair Masks,NH SKU not in plan,4,1504.0,2026-12-06,2026-12-07
 FC-HDDM-TR-050,47634028,FC-HDDM-TR-050,Nat Habit 48HR Malai Moisturiser - 20-35Yrs - Hot Dry Weather,Day Cream,NH SKU not in plan,2,750.0,2026-12-01,2026-12-02
 BA-BM-TC2-120,36938668,BA-BM-TC2-120-M,Nat Habit Set Of 2 Tender Coconut Fresh Baby Malai For Skin Nourishment - 120 g Each,Baby Lotions and Creams,NH SKU not in plan,1,664.0,2026-12-06,2026-12-06
+CB-CPS-NT2-125,22615810,CB-CPS-NT2-125,Nat Habit Set Of 2 Sacred Neem  Basil  Healing Turmeric Oats Soap Bars-125gm Each,Soap,NH SKU not in plan,2,616.0,2026-12-01,2026-12-07
+CB-KNC-DHBO-02,22554272,CB-KNC-DHBO-02,Nat Habit Set of Oil Treated Kacchi Neem Comb  Summer Dasabuti Hibiscus Hair Oil (100ml),Hair Oil,NH SKU not in plan,1,453.0,2026-12-07,2026-12-07
 CB-KNC-WNBO-02,22554258,CB-KNC-WNBO-02,Nat Habit Set Of Wide Tooth kacchi Comb  Neem Bhringraj Dasabuti Hair Oil,Hair Care Combo,NH SKU not in plan,1,423.0,2026-12-02,2026-12-02
 FC-HG-OV2-080,22583766,FC-HG-OV2-080,Nat Habit Set of 2 Fresh Olive Vit-E Night Gel for Aging Protection - 160g,Serum and Gel,NH SKU not in plan,1,394.0,2026-12-05,2026-12-05
 FC-KL-OK2-040,22036202,FC-KL-OK2-040,Nat Habit Set Of 2 Orange Kalonji Fresh Ksheer Lepa - 40 gm Each,Mask and Peel,NH SKU not in plan,1,381.0,2026-12-05,2026-12-05
+,48890228,LP-LB-OMT-010,Nat Habit Long Lasting Orange Marigold Vit-C Lip Butter - 10 g,Lip Balm,Style ID not in mapping,1,352.0,2026-12-07,2026-12-07
 CB-KNC-DNBN-03,22554252,CB-KNC-DNBN-03,Nat Habit Set Of Oil Treated Kacchi Neem Comb & 2 Pcs Neem Bhringraj Fresh Hair NutriMask,Hair Care Combo,NH SKU not in plan,1,326.0,2026-12-01,2026-12-01
-CB-CPS-NT2-125,22615810,CB-CPS-NT2-125,Nat Habit Set Of 2 Sacred Neem  Basil  Healing Turmeric Oats Soap Bars-125gm Each,Soap,NH SKU not in plan,1,308.0,2026-12-01,2026-12-01
