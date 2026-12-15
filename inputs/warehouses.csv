@@ -1,0 +1,47 @@
+Warehouse ID,Name,City,State,Type,Track
+28,Gurgaon - Binola FC,Gurugram,HR,FC,Y
+36,Banglore FC (New Whitefield),Bengaluru,KA,FC,Y
+81,Mumbai - FC,Mumbai,MH,FC,Y
+309,Gurgaon - Bilaspure FC,Gurugram,HR,FC,Y
+15774,Kolkata - FC,Kolkata,WB,FC,Y
+31055,Banglore FC (Ekart),Bengaluru,KA,FC,Y
+43810,Chennai FDC,Chennai,TN,FDC,Y
+43811,FK Coimbatore Myntra FDC,Coimbatore,TN,FDC,Y
+43813,Lucknow - FDC,Lucknow,UP,FDC,Y
+48357,Begure Mnow,Bengaluru,KA,Mnow,Y
+48364,Basaveshwar Mnow,Bengaluru,KA,Mnow,Y
+48365,Kalyan Nagar Mnow,Bengaluru,KA,Mnow,Y
+51694,Sarjapur Road Mnow,Bengaluru,KA,Mnow,Y
+52288,Nanded City Mnow,Pune,MH,Mnow,Y
+52293,Wadi Bunder Mnow,Mumbai,MH,Mnow,Y
+52294,Borivali Mnow,Mumbai,MH,Mnow,Y
+52295,Khargar Mnow,Mumbai,MH,Mnow,Y
+52297,Mulund Mnow,Mumbai,MH,Mnow,Y
+53102,Jayamahal Mnow,Bengaluru,KA,Mnow,Y
+54816,Mira Road Mnow,Mumbai,MH,Mnow,Y
+58791,Koperkhairne Mnow,Mumbai,MH,Mnow,Y
+58792,Wagholi Mnow,Pune,MH,Mnow,Y
+59235,Thane Mnow,Mumbai,MH,Mnow,Y
+60132,Chembur Mnow,Mumbai,MH,Mnow,Y
+61342,Anderi Railway Station Mnow,Mumbai,MH,Mnow,Y
+61343,Sion Koliwada Mnow,Mumbai,MH,Mnow,Y
+62047,Domlur Mnow,Bengaluru,KA,Mnow,Y
+63451,Hadapsar Mnow,Pune,MH,Mnow,Y
+64504,Brookfield Mnow,Bengaluru,KA,Mnow,Y
+64560,Jakkur Mnow,Bengaluru,KA,Mnow,Y
+68449,Saki Naka Mnow,Mumbai,MH,Mnow,Y
+68450,Belapur Mnow,Mumbai,MH,Mnow,Y
+69134,Tilekar Nagar Mnow,Pune,MH,Mnow,Y
+69583,Wakad Mnow,Pune,MH,Mnow,Y
+69584,Ghorpadi Mnow,Pune,MH,Mnow,Y
+69585,Hinjewadi Mnow,Pune,MH,Mnow,Y
+76965,Hoodi Mnow,Bengaluru,KA,Mnow,Y
+76966,Hebbal Mnow,Bengaluru,KA,Mnow,Y
+78567,Hulimavu Mnow,Bengaluru,KA,Mnow,Y
+78818,SG Palya Mnow,Bengaluru,KA,Mnow,Y
+81307,New Ravet Mnow,Pune,MH,Mnow,Y
+52715,APR Mnow,,,Mnow,Y
+29384,Banglore - NH,Bengaluru,KA,Nat Habit,N
+29385,Gurgaon - NH,Gurugram,HR,Nat Habit,N
+42456,Mumbai - NH,Mumbai,MH,Nat Habit,N
+19881,NH Warehouse (Unidentified),,,Nat Habit,N
