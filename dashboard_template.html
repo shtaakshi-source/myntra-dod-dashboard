@@ -52,6 +52,8 @@ select,input[type=search],button{
   border-radius:8px; padding:7px 10px;
 }
 button{cursor:pointer}
+a.btn{color:var(--ink); background:var(--surface); border:1px solid var(--rule); border-radius:8px; padding:7px 12px; text-decoration:none; font-weight:600}
+a.btn:hover{border-color:var(--ink)}
 button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
 
 nav.tabs{display:flex; gap:4px; border-bottom:1px solid var(--rule); margin-bottom:24px; overflow-x:auto}
@@ -83,6 +85,27 @@ h2{font-size:17px; margin:0; font-weight:700}
 .cell.good{background:var(--good-bg); border-color:transparent} .cell.good .v{color:var(--good)}
 .cell.bad{background:var(--bad-bg); border-color:transparent} .cell.bad .v{color:var(--bad)}
 .cell.event{box-shadow:inset 0 3px 0 var(--target)}
+.cell.sj .v{color:var(--ink)}
+.matrix td.sj{text-align:center; min-width:46px}
+.matrix td.sj.zero{color:var(--muted)}
+.moved{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:16px; margin-bottom:28px}
+.moved-head{display:flex; flex-wrap:wrap; gap:8px 16px; align-items:baseline; justify-content:space-between; margin-bottom:12px}
+.moved-head p{margin:0; font-size:16px}
+.moved-cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:20px}
+.moved h3{font-size:14px; margin:0 0 6px}
+.moved ol{list-style:none; margin:0; padding:0}
+.moved li{display:grid; grid-template-columns:1fr auto; gap:2px 12px; padding:7px 0; border-top:1px solid var(--rule); font-size:13px}
+.moved li .pts{font-weight:700; text-align:right}
+.moved li .why{grid-column:1 / -1; color:var(--muted); font-size:12px}
+.moved .none{color:var(--muted); font-size:13px; padding:7px 0}
+.inv-filters{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px}
+.inv-filters select{max-width:220px}
+.inv-filters input[type=search]{min-width:200px; flex:1 1 200px; max-width:300px}
+td.cover-low{color:var(--bad); font-weight:700}
+td.cover-ok{color:var(--good); font-weight:600}
+td.oos{background:var(--bad-bg); color:var(--bad); font-weight:700}
+.sj-key{display:inline-flex; align-items:center; gap:6px}
+.sj-key b{display:inline-block; width:90px; height:10px; border-radius:2px; background:linear-gradient(90deg, transparent, color-mix(in srgb, var(--actual) 60%, transparent)); border:1px solid var(--rule)}
 
 .charts{display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:20px; margin-bottom:30px}
 .panel{background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:16px}
@@ -153,17 +176,24 @@ footer{margin-top:36px; color:var(--muted); font-size:12px}
     <button role="tab" aria-selected="true" data-tab="target">Target vs actual</button>
     <button role="tab" aria-selected="false" data-tab="sku">SKU daily</button>
     <button role="tab" aria-selected="false" data-tab="cat">Categories</button>
+    <button role="tab" aria-selected="false" data-tab="sjit">SJIT share</button>
+    <button role="tab" aria-selected="false" data-tab="inv">Inventory</button>
+    <button role="tab" aria-selected="false" data-tab="unm">Unmapped styles <span id="unm-count" class="tag" hidden></span></button>
   </nav>
 
   <section id="tab-target"></section>
   <section id="tab-sku" hidden></section>
   <section id="tab-cat" hidden></section>
+  <section id="tab-sjit" hidden></section>
+  <section id="tab-inv" hidden></section>
+  <section id="tab-unm" hidden></section>
 
   <footer id="footer"></footer>
 </div>
 
 <script>
 const DATA = /*__DATA__*/null;
+const INV = /*__INV__*/null;
 
 /* ---------- formatting ---------- */
 const nf0 = new Intl.NumberFormat('en-IN',{maximumFractionDigits:0});
@@ -189,7 +219,7 @@ function dFull(iso){ return new Date(iso+'T00:00:00').toLocaleDateString('en-IN'
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- state ---------- */
-const state = { m:null, tab:'target', measure:'units', q:'', cat:'', onlyMiss:false, sort:{key:'plan',dir:-1} };
+const state = { inv:{date:null, cmp:null, view:'sku', type:'', state:'', city:'', wh:'', cat:'', q:'', status:'', sort:{key:'stock',dir:-1}}, um:{sort:{key:'revenue',dir:-1}}, sj:{basis:'net', show:'pct', day:null, base:'7d', q:'', cat:'', sort:{key:'tot',dir:-1}}, catSort:{key:'units',dir:-1}, m:null, tab:'target', measure:'units', q:'', cat:'', onlyMiss:false, sort:{key:'plan',dir:-1} };
 
 function init(){
   if(!DATA || !DATA.months || !DATA.months.length){
@@ -206,7 +236,7 @@ function init(){
   document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{
     state.tab=b.dataset.tab;
     document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected', x===b));
-    ['target','sku','cat'].forEach(t=>document.getElementById('tab-'+t).hidden = t!==state.tab);
+    ['target','sku','cat','sjit','inv','unm'].forEach(t=>document.getElementById('tab-'+t).hidden = t!==state.tab);
   });
   document.getElementById('theme').onclick=()=>{
     const r=document.documentElement;
@@ -223,7 +253,7 @@ function renderAll(){
   const m=state.m;
   document.getElementById('meta-line').textContent =
     m.dataThrough ? `Nat Habit · data through ${dFull(m.dataThrough)}${m.updatedAt? ' · updated '+m.updatedAt:''}` : 'Nat Habit · no sales loaded for this month yet';
-  renderTarget(); renderSku(); renderCat();
+  renderTarget(); renderSku(); renderCat(); renderSjit(); renderUnmapped(); renderInventory();
 }
 
 /* ---------- target vs actual ---------- */
@@ -374,10 +404,11 @@ function renderSku(){
         <button type="button" data-meas="units" aria-pressed="${state.measure==='units'}">Units</button>
         <button type="button" data-meas="rev" aria-pressed="${state.measure==='rev'}">Revenue</button></span>
       <button type="button" id="miss" aria-pressed="${state.onlyMiss}">Below plan MTD</button>
+      ${m.excel?`<a class="btn" href="${m.excel}" download>Download Excel</a>`:''}
       <span class="count" id="count"></span>
     </div>
     <div class="matrix-scroll" id="mx"></div>
-    <p class="note">Green: the SKU sold at or above its planned DRR that day. Red: below. ${state.measure==='rev'?'Revenue view compares against planned DRR × SP. ':''}${m.planMonth && m.planMonth!==m.month?`Using the ${m.planMonth} SKU plan (no plan file for this month). `:''}Grey: no plan, or zero planned and zero sold.</p>`;
+    <p class="note">Green: the SKU sold at or above its planned DRR that day. Red: below. ${state.measure==='rev'?'Revenue view compares against planned final amount ÷ days in month. ':'Planned DRR = planned units ÷ days in month. '}${m.planMonth && m.planMonth!==m.month?`Using the ${m.planMonth} SKU plan (no plan file for this month). `:''}Grey: no plan, or zero planned and zero sold. Click any date or column header to sort; click again to reverse.</p>`;
   el.querySelector('#q').oninput=e=>{state.q=e.target.value; drawMatrix();};
   el.querySelector('#cat').onchange=e=>{state.cat=e.target.value; drawMatrix();};
   el.querySelectorAll('[data-meas]').forEach(b=>b.onclick=()=>{state.measure=b.dataset.meas; renderSku();});
@@ -389,43 +420,49 @@ function drawMatrix(){
   const m=state.m, rev=state.measure==='rev';
   const q=state.q.trim().toLowerCase();
   let list=m.skus.map(s=>({s, st:skuStats(s,m)}));
-  if(q) list=list.filter(({s})=>(s.sku+' '+s.style+' '+s.name).toLowerCase().includes(q));
+  if(q) list=list.filter(({s})=>(s.sku+' '+(s.styles||[]).join(' ')+' '+s.name).toLowerCase().includes(q));
   if(state.cat) list=list.filter(({s})=>s.cat===state.cat);
   if(state.onlyMiss) list=list.filter(({s,st})=>s.plan!=null && st.drr!=null && st.drr<s.plan);
   const k=state.sort.key, dir=state.sort.dir;
-  const keyf={plan:x=>x.s.plan??-1, sku:x=>x.s.sku, mtd:x=>rev?x.st.rev:x.st.units, drr:x=>x.st.drr??-1, achv:x=>x.st.achv??-1, prev:x=>x.s.prevDrr??-1};
-  list.sort((a,b)=>{ const A=keyf[k](a),B=keyf[k](b); return (A>B?1:A<B?-1:0)*dir; });
+  const keyf={plan:x=>(rev?x.s.planRev:x.s.plan)??-1, month:x=>(rev?x.s.planAmt:x.s.planUnits)??-1, pom:x=>{const p=rev?x.s.planAmt:x.s.planUnits; return p? (rev?x.st.rev:x.st.units)/p : -1;}, sku:x=>x.s.sku, mtd:x=>rev?x.st.rev:x.st.units, drr:x=>x.st.drr??-1, achv:x=>x.st.achv??-1, prev:x=>x.s.prevDrr??-1};
+  const dayIdx = k.startsWith('day:') ? +k.slice(4) : null;
+  const getKey = dayIdx!=null ? (x=>((rev?x.s.r:x.s.u)[dayIdx]) ?? -1) : (keyf[k] || keyf.plan);
+  list.sort((a,b)=>{ const A=getKey(a),B=getKey(b); return (A>B?1:A<B?-1:0)*dir; });
 
   const days=m.days;
   const fmt = v => v==null?'':(rev? nf0.format(Math.round(v)) : nf0.format(v));
-  const planOf = s => s.plan==null?null:(rev? (s.sp!=null? s.plan*s.sp : null) : s.plan);
+  const planOf = s => rev ? s.planRev : s.plan;
+  const monthPlanOf = s => rev ? s.planAmt : s.planUnits;
 
   // totals row
   const tot = days.map((d,i)=>{ let any=false, t=0; list.forEach(({s})=>{ const v=(rev?s.r:s.u)[i]; if(v!=null){any=true;t+=v;} }); return any?t:null; });
   const totPlan = list.reduce((a,{s})=>a+(planOf(s)||0),0);
   const totMtd = list.reduce((a,{st})=>a+(rev?st.rev:st.units),0);
+  const totMonth = list.reduce((a,{s})=>a+(monthPlanOf(s)||0),0);
   const doneDays = tot.filter(v=>v!=null).length;
 
   const th=(key,label,cls='')=>`<th class="sortable ${cls} ${k===key?'sorted'+(dir>0?' asc':''):''}" data-k="${key}">${label}</th>`;
-  const head = `<tr>${th('sku','NH SKU','l stick sku')}<th class="l stick2">Variant</th><th class="l">Category</th><th>SP</th>
-    ${th('prev','Prev DRR')}${th('plan','Planned DRR')}
-    ${days.map(d=>`<th class="day">${dLabel(d)}<span class="sub">${new Date(d+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short'}).slice(0,2)}</span></th>`).join('')}
-    ${th('mtd','MTD')}${th('drr','MTD DRR')}${th('achv','vs plan')}</tr>`;
-  const totalRow = `<tr class="total"><td class="l stick sku">All shown</td><td class="l stick2">${list.length} SKUs</td><td></td><td></td><td></td>
+  const head = `<tr>${th('sku','NH SKU','l stick sku')}<th class="l stick2">Variant</th><th class="l">Category</th>${th('month', rev?'Month plan ₹':'Month plan')}
+    ${th('prev','Prev DRR')}${th('plan', rev?'Planned ₹/day':'Planned DRR')}
+    ${days.map((d,i)=>`<th class="day sortable ${k==='day:'+i?'sorted'+(dir>0?' asc':''):''}" data-k="day:${i}" title="Sort by ${dFull(d)} sales">${dLabel(d)}<span class="sub">${new Date(d+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short'}).slice(0,2)}</span></th>`).join('')}
+    ${th('mtd','MTD')}${th('drr', rev?'MTD ₹/day':'MTD DRR')}${th('achv','DRR vs plan')}${th('pom','% of month plan')}</tr>`;
+  const totalRow = `<tr class="total"><td class="l stick sku">All shown</td><td class="l stick2">${list.length} SKUs</td><td></td><td>${nf0.format(Math.round(totMonth))}</td><td></td>
     <td>${rev? nf0.format(Math.round(totPlan)) : nf1.format(totPlan)}</td>
     ${tot.map(v=>`<td class="u ${cellClass(v,totPlan)}">${fmt(v)}</td>`).join('')}
-    <td>${fmt(totMtd)}</td><td>${doneDays? nf1.format(totMtd/doneDays):''}</td><td>${totPlan&&doneDays? Math.round(totMtd/doneDays/totPlan*100)+'%':''}</td></tr>`;
+    <td>${fmt(totMtd)}</td><td>${doneDays? nf1.format(totMtd/doneDays):''}</td><td>${totPlan&&doneDays? Math.round(totMtd/doneDays/totPlan*100)+'%':''}</td><td>${totMonth? Math.round(totMtd/totMonth*100)+'%':''}</td></tr>`;
 
   const body = list.map(({s,st})=>{
     const p=planOf(s), arr=rev?s.r:s.u;
     const mtd=rev?st.rev:st.units, drr=st.done? mtd/st.done : null;
     const ach = p? drr/p : null;
-    return `<tr><td class="l stick sku" title="${esc(s.sku)} · style ${s.style}">${esc(s.sku)}</td><td class="l stick2" title="${esc(s.name)}">${esc(s.name)}</td>
-      <td class="l">${esc(s.cat)}</td><td>${s.sp!=null?nf0.format(s.sp):''}</td>
+    const mp = monthPlanOf(s), pom = mp? mtd/mp : null;
+    return `<tr><td class="l stick sku" title="${esc(s.sku)} · style ${esc((s.styles||[]).join(', ')||'not mapped')}">${esc(s.sku)}</td><td class="l stick2" title="${esc(s.name)}">${esc(s.name)}</td>
+      <td class="l">${esc(s.cat)}${s.inPlan?'':' <span class="tag" title="Selling, but not in this month\'s SKU plan">no plan</span>'}</td><td>${mp!=null?nf0.format(Math.round(mp)):''}</td>
       <td>${s.prevDrr!=null?nf1.format(s.prevDrr):''}</td><td>${p!=null?(rev?nf0.format(Math.round(p)):nf1.format(p)):''}</td>
       ${arr.map(v=>`<td class="u ${cellClass(v, rev? p : s.plan)}">${fmt(v)}</td>`).join('')}
       <td>${fmt(mtd)}</td><td>${drr!=null?nf1.format(drr):''}</td>
-      <td class="${ach==null?'':(ach>=1?'pos':'neg')}">${ach!=null?Math.round(ach*100)+'%':''}</td></tr>`;
+      <td class="${ach==null?'':(ach>=1?'pos':'neg')}">${ach!=null?Math.round(ach*100)+'%':''}</td>
+      <td>${pom!=null?Math.round(pom*100)+'%':''}</td></tr>`;
   }).join('');
 
   const mx=document.getElementById('mx');
@@ -442,28 +479,444 @@ function renderCat(){
   if(!m.skus.length){ el.innerHTML='<p class="empty">No SKU plan or sales for this month yet.</p>'; return; }
   const by={};
   m.skus.forEach(s=>{
-    const c=by[s.cat] ||= {cat:s.cat, plan:0, planRev:0, u:m.days.map(()=>null), r:0, n:0};
-    c.n++; c.plan+=s.plan||0; c.planRev+=(s.plan||0)*(s.sp||0);
+    const c=by[s.cat] ||= {cat:s.cat, plan:0, planAmt:0, u:m.days.map(()=>null), r:0, n:0};
+    c.n++; c.plan+=s.plan||0; c.planAmt+=s.planAmt||0;
     s.u.forEach((v,i)=>{ if(v!=null) c.u[i]=(c.u[i]||0)+v; });
     c.r+=s.r.reduce((a,v)=>a+(v||0),0);
   });
+  const nDays = m.days.length;
+  const elapsed = m.daily.filter(r=>r.actual!=null).length;
+  const pro = v => v ? v/nDays*elapsed : 0;
   const rows=Object.values(by).map(c=>{
     const done=c.u.filter(v=>v!=null).length, units=c.u.reduce((a,v)=>a+(v||0),0);
-    return {...c, done, units, drr: done? units/done:null, hit: c.u.filter(v=>v!=null && v>=c.plan).length};
-  }).sort((a,b)=>b.units-a.units);
+    return {...c, done, units, drr: done? units/done:null, hit: c.u.filter(v=>v!=null && v>=c.plan).length, proAmt: pro(c.planAmt)};
+  });
+  const ck=state.catSort.key, cd=state.catSort.dir;
+  const catKey = {
+    cat:c=>c.cat.toLowerCase(), n:c=>c.n, plan:c=>c.plan, units:c=>c.units, r:c=>c.r, planAmt:c=>c.planAmt,
+    proAmt:c=>c.proAmt, delta:c=>c.r-c.proAmt, vspro:c=>c.proAmt? c.r/c.proAmt : -Infinity,
+    pom:c=>c.planAmt? c.r/c.planAmt : -Infinity, drr:c=>c.drr??-Infinity,
+    vsdrr:c=>c.plan&&c.drr!=null? c.drr/c.plan : -Infinity, hit:c=>c.hit,
+  };
+  const getCat = ck.startsWith('day:') ? (c=>c.u[+ck.slice(4)] ?? -Infinity) : (catKey[ck] || catKey.units);
+  rows.sort((a,b)=>{ const A=getCat(a),B=getCat(b); return (A>B?1:A<B?-1:0)*cd; });
+  const sth=(key,label,cls='',title='')=>`<th class="sortable ${cls} ${ck===key?'sorted'+(cd>0?' asc':''):''}" data-ck="${key}"${title?` title="${title}"`:''}>${label}</th>`;
+  const T = rows.reduce((t,c)=>({units:t.units+c.units, r:t.r+c.r, planAmt:t.planAmt+c.planAmt, proAmt:t.proAmt+c.proAmt, plan:t.plan+c.plan, n:t.n+c.n}),
+                        {units:0,r:0,planAmt:0,proAmt:0,plan:0,n:0});
+  const pct = (a,b) => b ? Math.round(a/b*100)+'%' : '';
+  const cls = (a,b) => !b ? '' : (a>=b?'pos':'neg');
+  const money = (c) => `
+          <td>${nf0.format(c.units)}</td><td>${short(c.r)}</td>
+          <td>${c.planAmt?short(c.planAmt):''}</td>
+          <td>${c.planAmt&&elapsed?short(c.proAmt):''}</td>
+          <td class="${cls(c.r,c.proAmt)}">${c.planAmt&&elapsed?((c.r-c.proAmt)>=0?'+':'−')+short(Math.abs(c.r-c.proAmt)):''}</td>
+          <td class="${cls(c.r,c.proAmt)}">${elapsed?pct(c.r,c.proAmt):''}</td>
+          <td>${pct(c.r,c.planAmt)}</td>`;
   el.innerHTML = `
     <div class="matrix-scroll"><table class="matrix">
-      <thead><tr><th class="l stick sku">Category</th><th>SKUs</th><th>Planned DRR</th>
-        ${m.days.map(d=>`<th class="day">${dLabel(d)}</th>`).join('')}
-        <th>MTD units</th><th>MTD revenue</th><th>MTD DRR</th><th>vs plan</th><th>Days hit</th></tr></thead>
-      <tbody>${rows.map(c=>{
+      <thead><tr>${sth('cat','Category','l stick sku')}${sth('n','SKUs')}${sth('plan','Planned DRR')}
+        ${m.days.map((d,i)=>sth('day:'+i, dLabel(d), 'day', 'Sort by '+dFull(d))).join('')}
+        ${sth('units','MTD units')}${sth('r','MTD revenue')}${sth('planAmt','Month plan ₹')}
+        ${sth('proAmt',`Prorated plan ₹<span class="sub">till ${m.dataThrough?dFull(m.dataThrough):'–'}</span>`,'',`Month plan ÷ ${nDays} days × ${elapsed} days`)}
+        ${sth('delta','Delta ₹')}${sth('vspro','vs prorated')}${sth('pom','% of month plan')}${sth('drr','MTD DRR')}${sth('vsdrr','DRR vs plan')}${sth('hit','Days hit')}</tr></thead>
+      <tbody>
+        <tr class="total"><td class="l stick sku">All categories</td><td>${T.n}</td><td>${nf1.format(T.plan)}</td>
+          ${m.days.map((d,i)=>{ let any=false,t=0; rows.forEach(c=>{ if(c.u[i]!=null){any=true;t+=c.u[i];} }); return `<td class="u ${any?cellClass(t,T.plan||null):''}">${any?nf0.format(t):''}</td>`; }).join('')}
+          ${money(T)}<td>${elapsed?nf1.format(T.units/elapsed):''}</td><td class="${cls(T.units/(elapsed||1),T.plan)}">${T.plan&&elapsed?pct(T.units/elapsed,T.plan):''}</td><td></td></tr>
+        ${rows.map(c=>{
         const ach=c.plan&&c.drr!=null? c.drr/c.plan : null;
         return `<tr><td class="l stick sku" title="${esc(c.cat)}">${esc(c.cat)}</td><td>${c.n}</td><td>${nf1.format(c.plan)}</td>
           ${c.u.map(v=>`<td class="u ${cellClass(v, c.plan||null)}">${v==null?'':nf0.format(v)}</td>`).join('')}
-          <td>${nf0.format(c.units)}</td><td>${short(c.r)}</td><td>${c.drr!=null?nf1.format(c.drr):''}</td>
+          ${money(c)}<td>${c.drr!=null?nf1.format(c.drr):''}</td>
           <td class="${ach==null?'':(ach>=1?'pos':'neg')}">${ach!=null?Math.round(ach*100)+'%':''}</td><td>${c.done? c.hit+' / '+c.done:''}</td></tr>`;
       }).join('')}</tbody></table></div>
-    <p class="note">Category planned DRR is the sum of its SKUs' planned DRR. Revenue is final amount from the sales report.</p>`;
+    <p class="note">Click any column header to sort; click again to reverse. Prorated plan = month plan ÷ ${nDays} days × ${elapsed} day${elapsed===1?'':'s'} of data (till ${m.dataThrough?dFull(m.dataThrough):'–'}). Delta = MTD revenue − prorated plan; positive means ahead. Category planned DRR is the sum of its SKUs' planned DRR. Revenue is final amount from the sales report.</p>`;
+  el.querySelectorAll('th[data-ck]').forEach(t=>t.onclick=()=>{
+    const key=t.dataset.ck;
+    state.catSort = {key, dir: state.catSort.key===key ? -state.catSort.dir : (key==='cat'?1:-1)};
+    renderCat();
+  });
+}
+
+/* ---------- SJIT share ---------- */
+function heat(p){ return p==null ? '' : `background:color-mix(in srgb, var(--actual) ${Math.round(p*60)}%, transparent)`; }
+function pctTxt(f,t){ return t ? Math.round(f/t*100)+'%' : ''; }
+
+function renderSjit(){
+  const m=state.m, el=document.getElementById('tab-sjit'), S=state.sj, gross=S.basis==='gross';
+  const dayTot = r => gross ? r.gross : r.units, dayF = r => gross ? r.grossFbm : r.fbm;
+  const rows = m.daily.filter(r=>r.actual!=null && dayF(r)!=null);
+  if(!m.skus.length || !rows.length){
+    el.innerHTML='<p class="empty">No SJIT data for this month yet. It fills in from the next sales report you run (the report needs the po_type column).</p>';
+    return;
+  }
+  const T = rows.reduce((a,r)=>a+(dayTot(r)||0),0), F = rows.reduce((a,r)=>a+(dayF(r)||0),0);
+  const last = rows[rows.length-1];
+  const shares = rows.map(r=>dayTot(r)? dayF(r)/dayTot(r) : null).filter(v=>v!=null);
+  const best = rows.reduce((b,r)=>{ const v=dayTot(r)?dayF(r)/dayTot(r):-1; return v>b.v?{v,r}:b; },{v:-1,r:null});
+  const skuSj = s => ({ t: gross? s.g : s.u, f: gross? s.gf : s.f });
+  const skusWithSjit = m.skus.filter(s=>skuSj(s).f.some(v=>v>0)).length;
+
+  const knownDays = rows.map(r=>r.date);
+  if(!knownDays.includes(S.day)) S.day = knownDays[knownDays.length-1];
+  const selDay = S.day;
+  const strip = m.daily.map(r=>{
+    const t=dayTot(r), f=dayF(r), known = r.actual!=null && f!=null;
+    const p = known && t ? f/t : null;
+    const sel = r.date===selDay ? ' outline:2px solid var(--ink); outline-offset:1px;' : '';
+    return `<div class="cell sj" data-day="${r.date}" style="${heat(p)};${sel}${known?'cursor:pointer':''}" title="${esc(dFull(r.date))}${known?`\nSJIT ${f} of ${t} orders`:''}"><div class="w">${esc((r.day||'').slice(0,2))}</div><div class="d">${dLabel(r.date)}</div><div class="v">${p!=null?Math.round(p*100)+'%':''}</div></div>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="toolbar">
+      <span class="seg" role="group" aria-label="Orders basis">
+        <button type="button" data-basis="net" aria-pressed="${!gross}">Net orders</button>
+        <button type="button" data-basis="gross" aria-pressed="${gross}">All orders</button></span>
+      <span class="count">${gross?'All order lines, including cancelled and returned.':'After removing cancelled, RTO, lost and returned lines (same basis as sales).'}</span>
+    </div>
+    <p class="verdict">${T? (F/T*100).toFixed(1):'0'}% SJIT this month</p>
+    <p class="verdict-sub"><b>${nf0.format(F)}</b> of <b>${nf0.format(T)}</b> orders were fulfilled from Myntra warehouses (po_type FBM); the rest (PPMP) shipped from ours. Latest day, ${dFull(last.date)}: <b>${pctTxt(dayF(last),dayTot(last))}</b>.</p>
+    <dl class="facts">
+      <div class="fact"><dt>MTD SJIT share</dt><dd>${pctTxt(F,T)}</dd></div>
+      <div class="fact"><dt>FBM (SJIT) orders</dt><dd>${nf0.format(F)}</dd></div>
+      <div class="fact"><dt>PPMP orders</dt><dd>${nf0.format(T-F)}</dd></div>
+      <div class="fact"><dt>Best day</dt><dd>${best.r? pctTxt(dayF(best.r),dayTot(best.r))+' · '+dFull(best.r.date):'–'}</dd></div>
+      <div class="fact"><dt>SKUs with any SJIT order</dt><dd>${skusWithSjit} of ${m.skus.length}</dd></div>
+    </dl>
+    <div class="strip-wrap">
+      <div class="strip-head"><h2>SJIT share by day <span class="sub" style="display:inline;font-weight:400">· click a day to see what moved</span></h2><div class="legend"><span class="sj-key">0% <b></b> 100%</span></div></div>
+      <div class="strip">${strip}</div>
+    </div>
+    <div id="sjmoved"></div>
+    <div class="panel" style="margin-bottom:28px"><h2>Orders by fulfilment, day by day</h2>${sjitChart(m.daily, dayTot, dayF)}</div>
+    <h2 style="margin-bottom:10px">SKU level</h2>
+    <div class="toolbar">
+      <input type="search" id="sjq" placeholder="Search SKU, style ID or name" value="${esc(S.q)}">
+      <select id="sjcat"><option value="">All categories</option>${[...new Set(m.skus.map(s=>s.cat))].sort().map(c=>`<option ${c===S.cat?'selected':''}>${esc(c)}</option>`).join('')}</select>
+      <span class="seg" role="group" aria-label="Cell display">
+        <button type="button" data-show="pct" aria-pressed="${S.show==='pct'}">Share %</button>
+        <button type="button" data-show="cnt" aria-pressed="${S.show==='cnt'}">FBM / total</button></span>
+      ${m.sjitExcel?`<a class="btn" href="${m.sjitExcel}" download>Download Excel</a>`:''}
+      <span class="count" id="sjcount"></span>
+    </div>
+    <div class="matrix-scroll" id="sjmx"></div>
+    <p class="note">Each cell is that SKU's SJIT share for the day: FBM orders ÷ total orders. Darker = more fulfilled from Myntra warehouses. Blank = no orders that day. Click any header to sort; click again to reverse.</p>`;
+
+  el.querySelectorAll('[data-basis]').forEach(b=>b.onclick=()=>{S.basis=b.dataset.basis; renderSjit();});
+  el.querySelectorAll('.cell.sj[data-day]').forEach(c=>c.onclick=()=>{ if(knownDays.includes(c.dataset.day)){ S.day=c.dataset.day; renderSjit(); } });
+  drawMoved();
+  el.querySelectorAll('[data-show]').forEach(b=>b.onclick=()=>{S.show=b.dataset.show; renderSjit();});
+  el.querySelector('#sjq').oninput=e=>{S.q=e.target.value; drawSjitMatrix();};
+  el.querySelector('#sjcat').onchange=e=>{S.cat=e.target.value; drawSjitMatrix();};
+  drawSjitMatrix();
+}
+
+function drawSjitMatrix(){
+  const m=state.m, S=state.sj, gross=S.basis==='gross';
+  const q=S.q.trim().toLowerCase();
+  let list = m.skus.map(s=>{
+    const t = gross? s.g : s.u, f = gross? s.gf : s.f;
+    let T=0,F=0; t.forEach((v,i)=>{ if(v!=null && f[i]!=null){ T+=v; F+=f[i]; } });
+    return {s, t, f, T, F, p: T? F/T : null};
+  }).filter(x=>x.T>0 || x.s.inPlan);
+  if(q) list=list.filter(({s})=>(s.sku+' '+(s.styles||[]).join(' ')+' '+s.name).toLowerCase().includes(q));
+  if(S.cat) list=list.filter(({s})=>s.cat===S.cat);
+  const k=S.sort.key, dir=S.sort.dir;
+  const keyf = { sku:x=>x.s.sku, cat:x=>x.s.cat, tot:x=>x.T, fbm:x=>x.F, ppmp:x=>x.T-x.F, share:x=>x.p??-1 };
+  const getK = k.startsWith('day:') ? (x=>{ const i=+k.slice(4); return x.t[i]? x.f[i]/x.t[i] : -1; }) : (keyf[k]||keyf.tot);
+  list.sort((a,b)=>{ const A=getK(a),B=getK(b); return (A>B?1:A<B?-1:0)*dir; });
+
+  const days=m.days;
+  const totT = days.map((d,i)=>{ let any=false,t=0; list.forEach(x=>{ if(x.t[i]!=null && x.f[i]!=null){any=true; t+=x.t[i];} }); return any?t:null; });
+  const totF = days.map((d,i)=>{ let t=0; list.forEach(x=>{ if(x.t[i]!=null && x.f[i]!=null) t+=x.f[i]; }); return t; });
+  const sumT=list.reduce((a,x)=>a+x.T,0), sumF=list.reduce((a,x)=>a+x.F,0);
+  const cell=(f,t)=>{
+    if(t==null || f==null) return '<td class="sj"></td>';
+    if(!t) return '<td class="sj zero"></td>';
+    const p=f/t;
+    return `<td class="sj" style="${heat(p)}" title="SJIT ${f} of ${t} orders">${S.show==='pct'? Math.round(p*100)+'%' : f+'/'+t}</td>`;
+  };
+  const th=(key,label,cls='',title='')=>`<th class="sortable ${cls} ${k===key?'sorted'+(dir>0?' asc':''):''}" data-k="${key}"${title?` title="${title}"`:''}>${label}</th>`;
+  const head = `<tr>${th('sku','NH SKU','l stick sku')}<th class="l stick2">Variant</th>${th('cat','Category','l')}
+    ${th('tot','MTD orders')}${th('fbm','FBM')}${th('ppmp','PPMP')}${th('share','SJIT share')}
+    ${days.map((d,i)=>th('day:'+i, `${dLabel(d)}<span class="sub">${new Date(d+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short'}).slice(0,2)}</span>`, 'day', 'Sort by '+dFull(d)+' SJIT share')).join('')}</tr>`;
+  const total = `<tr class="total"><td class="l stick sku">All shown</td><td class="l stick2">${list.length} SKUs</td><td></td>
+    <td>${nf0.format(sumT)}</td><td>${nf0.format(sumF)}</td><td>${nf0.format(sumT-sumF)}</td><td>${pctTxt(sumF,sumT)}</td>
+    ${days.map((d,i)=>cell(totT[i]==null?null:totF[i], totT[i])).join('')}</tr>`;
+  const body = list.map(x=>`<tr><td class="l stick sku" title="${esc(x.s.sku)} · style ${esc((x.s.styles||[]).join(', ')||'not mapped')}">${esc(x.s.sku)}</td>
+    <td class="l stick2" title="${esc(x.s.name)}">${esc(x.s.name)}</td><td class="l">${esc(x.s.cat)}</td>
+    <td>${nf0.format(x.T)}</td><td>${nf0.format(x.F)}</td><td>${nf0.format(x.T-x.F)}</td>
+    <td style="${heat(x.p)}">${x.p!=null?Math.round(x.p*100)+'%':''}</td>
+    ${days.map((d,i)=>cell(x.f[i], x.t[i])).join('')}</tr>`).join('');
+  const mx=document.getElementById('sjmx');
+  mx.innerHTML = list.length? `<table class="matrix"><thead>${head}</thead><tbody>${total}${body}</tbody></table>` : '<p class="empty">No SKUs match these filters.</p>';
+  document.getElementById('sjcount').textContent = `${list.length} SKUs`;
+  mx.querySelectorAll('th.sortable').forEach(t=>t.onclick=()=>{
+    const key=t.dataset.k; S.sort={key, dir: S.sort.key===key ? -S.sort.dir : ((key==='sku'||key==='cat')?1:-1)}; drawSjitMatrix();
+  });
+}
+
+/* what drove the SJIT share change on the selected day */
+function drawMoved(){
+  const m=state.m, S=state.sj, gross=S.basis==='gross', box=document.getElementById('sjmoved');
+  const di = m.days.indexOf(S.day);
+  if(di<0){ box.innerHTML=''; return; }
+  const baseIdx = S.base==='prev' ? [di-1] : S.base==='mtd' ? [...Array(di).keys()] : [di-7,di-6,di-5,di-4,di-3,di-2,di-1];
+  const T=s=>gross?s.g:s.u, F=s=>gross?s.gf:s.f;
+  const valid = i => i>=0 && m.skus.some(s=>F(s)[i]!=null);
+  const bIdx = baseIdx.filter(valid);
+  const baseLabel = {prev:'the previous day', mtd:'the month so far', '7d':'the previous 7 days'}[S.base];
+  const picker = `<select id="sjbase" aria-label="Compare with">
+      <option value="7d" ${S.base==='7d'?'selected':''}>vs previous 7 days</option>
+      <option value="prev" ${S.base==='prev'?'selected':''}>vs previous day</option>
+      <option value="mtd" ${S.base==='mtd'?'selected':''}>vs month so far</option></select>`;
+  if(!bIdx.length){
+    box.innerHTML=`<div class="moved"><div class="moved-head"><p>No earlier days to compare ${dFull(S.day)} with.</p>${picker}</div></div>`;
+    box.querySelector('#sjbase').onchange=e=>{S.base=e.target.value; drawMoved();};
+    return;
+  }
+  // per SKU: today and baseline (pooled) orders
+  const rows = m.skus.map(s=>{
+    const td=T(s)[di]||0, fd=F(s)[di]||0;
+    let tb=0, fb=0; bIdx.forEach(i=>{ tb+=T(s)[i]||0; fb+=F(s)[i]||0; });
+    return {s, td, fd, tb, fb};
+  });
+  const Td=rows.reduce((a,r)=>a+r.td,0), Fd=rows.reduce((a,r)=>a+r.fd,0);
+  const Tb=rows.reduce((a,r)=>a+r.tb,0), Fb=rows.reduce((a,r)=>a+r.fb,0);
+  if(!Td || !Tb){ box.innerHTML=''; return; }
+  const Sd=Fd/Td, Sb=Fb/Tb, dS=Sd-Sb;
+  // exact split of the change: sum of contributions = dS
+  rows.forEach(r=>{
+    r.c = (r.fd - Sb*r.td)/Td - (r.fb - Sb*r.tb)/Tb;
+    r.sd = r.td? r.fd/r.td : null; r.sb = r.tb? r.fb/r.tb : null;
+    const rate = (r.sd!=null && r.sb!=null) ? (r.td/Td)*(r.sd-r.sb) : 0;
+    r.byShare = Math.abs(rate) >= Math.abs(r.c-rate);
+  });
+  const nb=bIdx.length, avg=v=>v/nb, usual = S.base==='prev' ? 'yesterday' : 'usually';
+  const pts=v=>(v>=0?'+':'−')+Math.abs(v*100).toFixed(1)+' pts';
+  const why=r=>{
+    const sh = (r.sd==null?'no orders':Math.round(r.sd*100)+'%') + ' vs ' + (r.sb==null?'no orders':Math.round(r.sb*100)+'%');
+    const vol = `${r.td} orders vs ${nf1.format(avg(r.tb))}/day`;
+    if(r.tb===0) return `New volume: ${r.fd} of ${r.td} orders via SJIT (none in the baseline)`;
+    if(r.td===0) return `No orders today (was ${nf1.format(avg(r.tb))}/day at ${Math.round(r.sb*100)}% SJIT)`;
+    const mix = `${(r.td/Td*100).toFixed(1)}% of the day's orders vs ${(r.tb/Tb*100).toFixed(1)}% ${usual}`;
+    return r.byShare ? `Share moved: ${sh} SJIT · ${vol}` : `Mix moved: ${mix} · ${sh} SJIT`;
+  };
+  const li=r=>`<li><span>${esc(r.s.sku)} <span class="sub" style="display:inline">${esc(r.s.name||'')}</span></span><span class="pts ${r.c>=0?'pos':'neg'}" style="color:var(${r.c>=0?'--good':'--bad'})">${pts(r.c)}</span><span class="why">${why(r)}</span></li>`;
+  const up = rows.filter(r=>r.c>=0.002).sort((a,b)=>b.c-a.c).slice(0,5);
+  const dn = rows.filter(r=>r.c<=-0.002).sort((a,b)=>a.c-b.c).slice(0,5);
+  // SKUs whose own share collapsed (enough volume to matter)
+  const fell = rows.filter(r=>r.sd!=null && r.sb!=null && r.td>=5 && avg(r.tb)>=3 && r.sb-r.sd>=0.3)
+                   .sort((a,b)=>(b.sb-b.sd)-(a.sb-a.sd)).slice(0,5);
+  box.innerHTML = `<div class="moved">
+    <div class="moved-head">
+      <p><b>${dFull(S.day)}: ${Math.round(Sd*100)}% SJIT</b> vs ${Math.round(Sb*100)}% over ${baseLabel} <b style="color:var(${dS>=0?'--good':'--bad'})">(${pts(dS)})</b></p>
+      ${picker}
+    </div>
+    <div class="moved-cols">
+      <div><h3>Pushed SJIT share up</h3>${up.length?`<ol>${up.map(li).join('')}</ol>`:'<p class="none">Nothing notable.</p>'}</div>
+      <div><h3>Pulled SJIT share down</h3>${dn.length?`<ol>${dn.map(li).join('')}</ol>`:'<p class="none">Nothing notable.</p>'}</div>
+      <div><h3>Own SJIT share fell sharply</h3>${fell.length?`<ol>${fell.map(r=>`<li><span>${esc(r.s.sku)} <span class="sub" style="display:inline">${esc(r.s.name||'')}</span></span><span class="pts" style="color:var(--bad)">${Math.round(r.sb*100)}% → ${Math.round(r.sd*100)}%</span><span class="why">${r.fd} of ${r.td} orders via SJIT today; ${usual} ${nf1.format(avg(r.fb))} of ${nf1.format(avg(r.tb))}/day. Check SJIT stock.</span></li>`).join('')}</ol>`:'<p class="none">No SKU with real volume dropped 30+ pts.</p>'}</div>
+    </div>
+    <p class="note">Points add up to the total change. "Share moved" = the SKU's own SJIT % changed; "Mix moved" = its slice of the day's orders grew or shrank, so a high-SJIT SKU growing lifts the total and a low-SJIT SKU growing drags it.</p>
+  </div>`;
+  box.querySelector('#sjbase').onchange=e=>{S.base=e.target.value; drawMoved();};
+}
+
+function sjitChart(rows, dayTot, dayF){
+  const W=1100,H=240,L=46,R=46,T=14,B=26, n=rows.length;
+  const max=axisMax(Math.max(1,...rows.map(r=>r.actual!=null? (dayTot(r)||0):0)));
+  const bw=(W-L-R)/n, y=v=>T+(H-T-B)*(1-v/max), yp=p=>T+(H-T-B)*(1-p);
+  let g=''; for(let i=0;i<=4;i++){ const v=max*i/4; g+=`<line class="grid" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${nf0.format(v)}</text><text x="${W-R+6}" y="${y(v)+4}">${i*25}%</text>`; }
+  let bars='', line='', xl='';
+  rows.forEach((r,i)=>{
+    const cx=L+bw*i, t=dayTot(r), f=dayF(r);
+    if(r.actual!=null && f!=null && t){
+      bars+=`<rect x="${cx+bw*.15}" y="${y(t)}" width="${bw*.7}" height="${y(0)-y(t)}" fill="var(--rule)" rx="1.5"><title>${dFull(r.date)}: ${t-f} PPMP</title></rect>`;
+      bars+=`<rect x="${cx+bw*.15}" y="${y(f)}" width="${bw*.7}" height="${y(0)-y(f)}" fill="var(--actual)" rx="1.5"><title>${dFull(r.date)}: ${f} FBM of ${t} (${Math.round(f/t*100)}%)</title></rect>`;
+      line+=(line?'L':'M')+(cx+bw/2).toFixed(1)+','+yp(f/t).toFixed(1);
+    }
+    if(i%5===0||i===n-1) xl+=`<text x="${cx+bw/2}" y="${H-8}" text-anchor="middle">${dLabel(r.date)}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="FBM and PPMP orders per day with SJIT share">${g}${xl}${bars}
+    <path d="${line}" fill="none" stroke="var(--target)" stroke-width="2.5"/></svg>
+    <div class="legend"><span><i style="background:var(--actual)"></i>FBM (SJIT) orders</span><span><i style="background:var(--rule)"></i>PPMP orders</span><span><i style="background:var(--target)"></i>SJIT share % (right axis)</span></div>`;
+}
+
+/* ---------- unmapped styles ---------- */
+function renderUnmapped(){
+  const m=state.m, el=document.getElementById('tab-unm'), list=(m.unmapped||[]).slice();
+  const badge=document.getElementById('unm-count');
+  const nNew = list.filter(r=>r.reason==='not_mapped').length;
+  badge.hidden = !nNew; badge.textContent = nNew; badge.style.cssText = nNew ? 'background:var(--bad-bg);color:var(--bad);font-weight:700' : '';
+  if(!m.skus.length){ el.innerHTML='<p class="empty">No SKU plan or mapping for this month yet, so nothing to check against.</p>'; return; }
+  if(!list.length){ el.innerHTML='<p class="verdict good">Every style ID with orders is mapped</p><p class="verdict-sub">All orders this month flowed into an NH SKU in the plan.</p>'; return; }
+  const k=state.um.sort.key, dir=state.um.sort.dir;
+  const kf={style:r=>r.style, sellerSku:r=>r.sellerSku, name:r=>r.name, type:r=>r.type, reason:r=>r.reason, first:r=>r.first, last:r=>r.last,
+            orders:r=>r.orders, gross:r=>r.gross??-1, revenue:r=>r.revenue, sjit:r=>r.orders? (r.fbm??0)/r.orders : -1};
+  const get = k.startsWith('day:') ? (r=>r.u[+k.slice(4)]??-1) : (kf[k]||kf.revenue);
+  list.sort((a,b)=>{ const A=get(a),B=get(b); return (A>B?1:A<B?-1:0)*dir; });
+  const rev = list.filter(r=>r.reason==='not_mapped').reduce((a,r)=>a+r.revenue,0);
+  const ord = list.filter(r=>r.reason==='not_mapped').reduce((a,r)=>a+r.orders,0);
+  const nPlan = list.length - nNew;
+  const th=(key,label,cls='',title='')=>`<th class="sortable ${cls} ${k===key?'sorted'+(dir>0?' asc':''):''}" data-k="${key}"${title?` title="${title}"`:''}>${label}</th>`;
+  const lastDay = m.dataThrough;
+  el.innerHTML = `
+    <p class="verdict ${nNew?'bad':''}">${nNew} style ID${nNew===1?'':'s'} not in the mapping</p>
+    <p class="verdict-sub">${nNew? `They brought in <b>${nf0.format(ord)}</b> net orders (<b>${short(rev)}</b>) this month that aren't counted against any NH SKU, so SKU daily, Categories and SJIT share undercount them. Add each style ID to <b>inputs/sku_mapping/</b> and rerun.`:''}
+    ${nPlan? ` ${nPlan} more style ID${nPlan===1?' is':'s are'} mapped, but to an NH SKU that isn't in this month's plan.`:''}</p>
+    <div class="toolbar">${m.unmappedCsv?`<a class="btn" href="${m.unmappedCsv}" download>Download as CSV</a>`:''}
+      <span class="count">The CSV has an empty NH SKU column: fill it in and paste the rows into your mapping file.</span></div>
+    <div class="matrix-scroll"><table class="matrix">
+      <thead><tr>${th('style','Style ID','l stick sku')}${th('sellerSku','Seller SKU','l')}${th('name','Style name','l')}${th('type','Article type','l')}${th('reason','Issue','l')}
+        ${th('first','First order')}${th('last','Last order')}${th('orders','Net orders')}${th('gross','All orders')}${th('revenue','Revenue')}${th('sjit','SJIT')}
+        ${m.days.map((d,i)=>th('day:'+i, dLabel(d), 'day', 'Sort by '+dFull(d)+' orders')).join('')}</tr></thead>
+      <tbody>${list.map(r=>`<tr>
+        <td class="l stick sku">${r.style}</td><td class="l">${esc(r.sellerSku)}</td>
+        <td class="l" style="max-width:320px;overflow:hidden;text-overflow:ellipsis" title="${esc(r.name)}">${esc(r.name)}</td><td class="l">${esc(r.type)}</td>
+        <td class="l">${r.reason==='not_mapped'?'<span class="tag" style="background:var(--bad-bg);color:var(--bad)">Not in mapping</span>':`<span class="tag" title="Mapped to ${esc(r.mappedTo)}">NH SKU not in plan · ${esc(r.mappedTo)}</span>`}</td>
+        <td>${dFull(r.first)}</td><td class="${r.last===lastDay?'pos':''}">${dFull(r.last)}</td>
+        <td>${nf0.format(r.orders)}</td><td>${r.gross!=null?nf0.format(r.gross):''}</td><td>${inr(r.revenue)}</td>
+        <td>${r.fbm!=null&&r.orders?Math.round(r.fbm/r.orders*100)+'%':''}</td>
+        ${r.u.map(v=>`<td class="u ${v?'':'none'}">${v==null?'':(v||'')}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>
+    <p class="note">Includes any style ID with at least one order line this month, even if it was later cancelled or returned. A green last-order date means it's still selling as of ${lastDay?dFull(lastDay):'the latest data'}. Click any header to sort.</p>`;
+  el.querySelectorAll('th.sortable').forEach(t=>t.onclick=()=>{
+    const key=t.dataset.k; state.um.sort={key, dir: state.um.sort.key===key ? -state.um.sort.dir : (['style','sellerSku','name','type','reason'].includes(key)?1:-1)}; renderUnmapped();
+  });
+}
+
+/* ---------- inventory ---------- */
+function renderInventory(){
+  const el=document.getElementById('tab-inv'), S=state.inv;
+  if(!INV || !INV.dates || !INV.dates.length){
+    el.innerHTML='<p class="empty">No inventory loaded yet. Put a Seller_Inventory_Report CSV in <code>inputs/inventory_reports/</code> and run the update.</p>';
+    return;
+  }
+  const dates=INV.dates.slice().reverse();
+  if(!dates.includes(S.date)) S.date=dates[0];
+  const prevOf=d=>{ const i=INV.dates.indexOf(d); return i>0? INV.dates[i-1] : null; };
+  if(S.cmp!=='none' && (!INV.dates.includes(S.cmp) || S.cmp>=S.date)) S.cmp=prevOf(S.date)||'none';
+  const W=INV.warehouses, K=INV.skus;
+  const uniq=a=>[...new Set(a)].filter(x=>x!=null&&x!=='').sort();
+  const whOk=id=>{ const w=W[id]||{}; return (!S.type||w.type===S.type)&&(!S.state||w.state===S.state)&&(!S.city||w.city===S.city)&&(!S.wh||id===S.wh); };
+  const allWh=Object.keys(W);
+  const types=uniq(allWh.map(i=>W[i].type)), states=uniq(allWh.filter(i=>!S.type||W[i].type===S.type).map(i=>W[i].state));
+  const cities=uniq(allWh.filter(i=>(!S.type||W[i].type===S.type)&&(!S.state||W[i].state===S.state)).map(i=>W[i].city));
+  const whList=allWh.filter(i=>(!S.type||W[i].type===S.type)&&(!S.state||W[i].state===S.state)&&(!S.city||W[i].city===S.city))
+                    .sort((a,b)=>W[a].name.localeCompare(W[b].name));
+  if(S.wh && !whList.includes(S.wh)) S.wh='';
+  const cats=uniq(Object.values(K).map(k=>k.cat));
+  const q=S.q.trim().toLowerCase();
+  const skuOk=sku=>{ const k=K[sku]||{}; return (!S.cat||k.cat===S.cat)&&(!q||(sku+' '+(k.name||'')+' '+(k.style||'')).toLowerCase().includes(q)); };
+  const snap=INV.snapshots[S.date], cmp=S.cmp!=='none'&&S.cmp? INV.snapshots[S.cmp] : null;
+  const cmpMap=new Map(); if(cmp) cmp.rows.forEach(r=>cmpMap.set(r[0]+'|'+r[1], r[2]));
+  const win=INV.coverWindow||7, coverOk=snap.coverOk;
+  // base rows: SKU x warehouse, filtered
+  let base=snap.rows.filter(r=>whOk(r[0])&&skuOk(r[1])).map(r=>({wh:r[0], sku:r[1], stock:r[2], orders:r[3], prev: cmp? (cmpMap.get(r[0]+'|'+r[1])??0) : null}));
+  if(cmp){ // SKU-warehouse pairs that had stock before but have no line now
+    const have=new Set(base.map(r=>r.wh+'|'+r.sku));
+    cmp.rows.forEach(r=>{ const k=r[0]+'|'+r[1]; if(!have.has(k) && r[2]>0 && whOk(r[0]) && skuOk(r[1])) base.push({wh:r[0], sku:r[1], stock:0, orders: coverOk? 0 : null, prev:r[2]}); });
+  }
+  const cover=(stock,orders)=> orders==null? null : orders>0? stock/(orders/win) : (stock>0? Infinity : null);
+  const statusOk=r=>{ if(!S.status) return true; const c=cover(r.stock,r.orders);
+    if(S.status==='oos') return r.stock<=0 && (r.orders||0)>0;
+    if(S.status==='low') return c!=null && c<7 && (r.orders||0)>0;
+    if(S.status==='instock') return r.stock>0;
+    if(S.status==='moved') return r.prev!=null && r.prev!==r.stock;
+    return true; };
+  if(S.status) base=base.filter(statusOk);
+  // aggregate by view
+  const agg=(key)=>{ const m=new Map(); base.forEach(r=>{ const k=key(r); let a=m.get(k); if(!a){ a={key:k, wh:r.wh, sku:r.sku, stock:0, prev:cmp?0:null, orders:coverOk?0:null, whs:new Set(), skus:new Set(), rows:[]}; m.set(k,a);} 
+      a.stock+=r.stock; if(cmp) a.prev+=r.prev||0; if(coverOk) a.orders+=r.orders||0; if(r.stock>0){a.whs.add(r.wh); a.skus.add(r.sku);} a.rows.push(r); }); return [...m.values()]; };
+  let list = S.view==='pair' ? base.map(r=>({...r, key:r.wh+'|'+r.sku, whs:new Set(r.stock>0?[r.wh]:[]), skus:new Set(r.stock>0?[r.sku]:[]), rows:[r]}))
+           : S.view==='wh' ? agg(r=>r.wh) : agg(r=>r.sku);
+  list.forEach(a=>{ a.change = a.prev==null? null : a.stock-a.prev; a.cover=cover(a.stock,a.orders); });
+  // totals
+  const T=base.reduce((t,r)=>({stock:t.stock+r.stock, prev:t.prev+(r.prev||0), orders:t.orders+(r.orders||0)}),{stock:0,prev:0,orders:0});
+  const tCover=cover(T.stock, coverOk?T.orders:null);
+  const oos=base.filter(r=>r.stock<=0&&(r.orders||0)>0).length;
+  const low=base.filter(r=>{const c=cover(r.stock,r.orders); return c!=null&&c<7&&r.stock>0&&(r.orders||0)>0;}).length;
+  const skusStocked=new Set(base.filter(r=>r.stock>0).map(r=>r.sku)).size, whStocked=new Set(base.filter(r=>r.stock>0).map(r=>r.wh)).size;
+  // sort
+  const k=S.sort.key, dir=S.sort.dir;
+  const kf={stock:a=>a.stock, prev:a=>a.prev??-1e9, change:a=>a.change??-1e9, orders:a=>a.orders??-1, drr:a=>a.orders??-1, cover:a=>a.cover==null?1e12:(a.cover===Infinity?1e11:a.cover),
+            sku:a=>a.sku, name:a=>(K[a.sku]||{}).name||'', cat:a=>(K[a.sku]||{}).cat||'', wh:a=>(W[a.wh]||{}).name||'', city:a=>(W[a.wh]||{}).city||'', state:a=>(W[a.wh]||{}).state||'',
+            type:a=>(W[a.wh]||{}).type||'', nwh:a=>a.whs.size, nsku:a=>a.skus.size};
+  const g=kf[k]||kf.stock; list.sort((a,b)=>{const A=g(a),B=g(b); return (A>B?1:A<B?-1:0)*dir;});
+  const fmtCover=c=> c==null? '' : c===Infinity? 'no sales' : nf1.format(c);
+  const coverCls=(a)=> a.stock<=0&&(a.orders||0)>0? 'oos' : a.cover==null||a.cover===Infinity? '' : a.cover<7? 'cover-low' : a.cover>=15? 'cover-ok' : '';
+  const chg=v=> v==null? '' : v===0? '0' : (v>0?'+':'−')+nf0.format(Math.abs(v));
+  const th=(key,label,cls='',title='')=>`<th class="sortable ${cls} ${k===key?'sorted'+(dir>0?' asc':''):''}" data-k="${key}"${title?` title="${title}"`:''}>${label}</th>`;
+  const num=[th('stock','Stock'), cmp?th('prev','Stock '+dFull(S.cmp)):'' , cmp?th('change','Change'):'', coverOk?th('orders',`Orders L${win}D`,'',`Net orders shipped from these warehouses in the ${win} days before ${dFull(S.date)}`):'', coverOk?th('drr','DRR'):'', coverOk?th('cover','Days of cover','','Stock ÷ daily orders'):''].join('');
+  const numCells=a=>`<td>${nf0.format(a.stock)}</td>${cmp?`<td>${nf0.format(a.prev)}</td><td class="${a.change>0?'pos':a.change<0?'neg':''}">${chg(a.change)}</td>`:''}${coverOk?`<td>${nf0.format(a.orders)}</td><td>${nf1.format(a.orders/win)}</td><td class="${coverCls(a)}">${a.stock<=0&&(a.orders||0)>0?'Out of stock':fmtCover(a.cover)}</td>`:''}`;
+  const skuCells=a=>{const s=K[a.sku]||{}; return `<td class="l stick sku" title="${esc(a.sku)}${s.style?' · style '+s.style:''}">${esc(a.sku)}</td><td class="l stick2" title="${esc(s.name||'')}">${esc(s.name||'')}</td><td class="l">${esc(s.cat||'')}</td>`;};
+  const whCells=a=>{const w=W[a.wh]||{}; return `<td class="l"${w.known===false?' style="color:var(--bad)"':''}>${esc(w.name||a.wh)}</td><td class="l">${esc(w.city||'')}</td><td class="l">${esc(w.state||'')}</td><td class="l">${esc(w.type||'')}</td>`;};
+  let head, body;
+  if(S.view==='wh'){
+    head=`<tr>${th('wh','Warehouse','l stick sku')}${th('city','City','l')}${th('state','State','l')}${th('type','Type','l')}${th('nsku','SKUs in stock')}${num}</tr>`;
+    body=list.map(a=>{const w=W[a.wh]||{}; return `<tr><td class="l stick sku"${w.known===false?' style="color:var(--bad)"':''} title="ID ${a.wh}">${esc(w.name||a.wh)}</td><td class="l">${esc(w.city||'')}</td><td class="l">${esc(w.state||'')}</td><td class="l">${esc(w.type||'')}</td><td>${a.skus.size}</td>${numCells(a)}</tr>`;}).join('');
+  } else if(S.view==='pair'){
+    head=`<tr>${th('sku','NH SKU','l stick sku')}<th class="l stick2">Variant</th>${th('cat','Category','l')}${th('wh','Warehouse','l')}${th('city','City','l')}${th('state','State','l')}${th('type','Type','l')}${num}</tr>`;
+    body=list.map(a=>`<tr>${skuCells(a)}${whCells(a)}${numCells(a)}</tr>`).join('');
+  } else {
+    head=`<tr>${th('sku','NH SKU','l stick sku')}<th class="l stick2">Variant</th>${th('cat','Category','l')}${th('nwh','Warehouses with stock')}${num}</tr>`;
+    body=list.map(a=>`<tr>${skuCells(a)}<td>${a.whs.size}</td>${numCells(a)}</tr>`).join('');
+  }
+  const opt=(v,cur,label)=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(label??v)}</option>`;
+  const filtersOn=[S.type,S.state,S.city,S.wh,S.cat,S.q,S.status].some(Boolean);
+  const unknownWh=allWh.filter(i=>W[i].known===false).length;
+  el.innerHTML=`
+    <div class="toolbar">
+      <label>Snapshot <select id="iv-date">${dates.map(d=>opt(d,S.date,dFull(d)+' '+d.slice(0,4))).join('')}</select></label>
+      <label>Compare with <select id="iv-cmp">${opt('none',S.cmp,'No comparison')}${dates.filter(d=>d<S.date).map(d=>opt(d,S.cmp,dFull(d))).join('')}</select></label>
+      <span class="seg" role="group" aria-label="View">
+        <button type="button" data-iv-view="sku" aria-pressed="${S.view==='sku'}">By SKU</button>
+        <button type="button" data-iv-view="wh" aria-pressed="${S.view==='wh'}">By warehouse</button>
+        <button type="button" data-iv-view="pair" aria-pressed="${S.view==='pair'}">SKU × warehouse</button></span>
+    </div>
+    <div class="inv-filters">
+      <select id="iv-type" aria-label="Type">${opt('',S.type,'All types')}${types.map(t=>opt(t,S.type)).join('')}</select>
+      <select id="iv-state" aria-label="State">${opt('',S.state,'All states')}${states.map(t=>opt(t,S.state)).join('')}</select>
+      <select id="iv-city" aria-label="City">${opt('',S.city,'All cities')}${cities.map(t=>opt(t,S.city)).join('')}</select>
+      <select id="iv-wh" aria-label="Warehouse">${opt('',S.wh,'All warehouses ('+whList.length+')')}${whList.map(i=>opt(i,S.wh,W[i].name)).join('')}</select>
+      <select id="iv-cat" aria-label="Category">${opt('',S.cat,'All categories')}${cats.map(t=>opt(t,S.cat)).join('')}</select>
+      <select id="iv-status" aria-label="Stock status">${opt('',S.status,'Any stock status')}${opt('instock',S.status,'In stock')}${opt('low',S.status,'Under 7 days of cover')}${opt('oos',S.status,'Out of stock, still selling')}${cmp?opt('moved',S.status,'Stock changed'):''}</select>
+      <input type="search" id="iv-q" placeholder="Search SKU, style ID or name" value="${esc(S.q)}">
+      ${filtersOn?'<button type="button" id="iv-clear">Clear filters</button>':''}
+    </div>
+    <dl class="facts">
+      <div class="fact"><dt>Units in Myntra warehouses</dt><dd>${nf0.format(T.stock)}</dd></div>
+      ${cmp?`<div class="fact"><dt>Change since ${dFull(S.cmp)}</dt><dd style="color:var(${T.stock-T.prev>=0?'--good':'--bad'})">${chg(T.stock-T.prev)}</dd></div>`:''}
+      ${coverOk?`<div class="fact"><dt>Orders, last ${win} days</dt><dd>${nf0.format(T.orders)}</dd></div><div class="fact"><dt>Days of cover</dt><dd>${fmtCover(tCover)}</dd></div>`:''}
+      <div class="fact"><dt>SKUs / warehouses with stock</dt><dd>${skusStocked} / ${whStocked}</dd></div>
+      ${coverOk?`<div class="fact"><dt>Out of stock, still selling</dt><dd style="color:var(${oos?'--bad':'--good'})">${oos}</dd></div><div class="fact"><dt>Under 7 days of cover</dt><dd>${low}</dd></div>`:''}
+    </dl>
+    <div class="toolbar"><h2 style="margin:0">${{sku:'By SKU',wh:'By warehouse',pair:'SKU × warehouse'}[S.view]}</h2>
+      <button type="button" class="btn" id="iv-csv">Download this view (CSV)</button><span class="count">${list.length} rows</span></div>
+    <div class="matrix-scroll"><table class="matrix"><thead>${head}</thead><tbody>${body}</tbody></table></div>
+    <p class="note">Stock = inventory count in Myntra's warehouses (FCs, FDCs and Myntra Now) from the Seller_Inventory_Report; Nat Habit's own warehouses are excluded. ${coverOk?`Orders = net SJIT orders shipped from that warehouse in the ${win} full days before the snapshot; days of cover = stock ÷ those orders per day. Red = under 7 days, green = 15+ days. `:'Days of cover appears once the sales data covers the 7 days before this snapshot. '}Click any header to sort.${unknownWh?` ${unknownWh} warehouse ID(s) shown in red aren't in inputs/warehouses.csv yet; add their name, city and state there.`:''}</p>`;
+  const on=(id,f)=>{ const x=el.querySelector(id); if(x) x.onchange=f; };
+  on('#iv-date',e=>{S.date=e.target.value; S.cmp=prevOf(S.date)||'none'; renderInventory();});
+  on('#iv-cmp',e=>{S.cmp=e.target.value; renderInventory();});
+  on('#iv-type',e=>{S.type=e.target.value; S.state=''; S.city=''; S.wh=''; renderInventory();});
+  on('#iv-state',e=>{S.state=e.target.value; S.city=''; S.wh=''; renderInventory();});
+  on('#iv-city',e=>{S.city=e.target.value; S.wh=''; renderInventory();});
+  on('#iv-wh',e=>{S.wh=e.target.value; renderInventory();});
+  on('#iv-cat',e=>{S.cat=e.target.value; renderInventory();});
+  on('#iv-status',e=>{S.status=e.target.value; renderInventory();});
+  const qEl=el.querySelector('#iv-q'); qEl.onchange=e=>{S.q=e.target.value; renderInventory(); const n=document.getElementById('iv-q'); n.focus(); n.setSelectionRange(n.value.length,n.value.length);};
+  qEl.onkeyup=e=>{ if(e.key==='Enter') qEl.onchange(e); };
+  const clr=el.querySelector('#iv-clear'); if(clr) clr.onclick=()=>{Object.assign(S,{type:'',state:'',city:'',wh:'',cat:'',q:'',status:''}); renderInventory();};
+  el.querySelectorAll('[data-iv-view]').forEach(b=>b.onclick=()=>{S.view=b.dataset.ivView; renderInventory();});
+  el.querySelectorAll('th.sortable').forEach(t=>t.onclick=()=>{ const key=t.dataset.k; S.sort={key, dir:S.sort.key===key? -S.sort.dir : (['sku','name','cat','wh','city','state','type'].includes(key)?1:-1)}; renderInventory(); });
+  el.querySelector('#iv-csv').onclick=()=>{
+    const hdr=[...el.querySelectorAll('table.matrix thead th')].map(t=>t.textContent.trim());
+    const rows=[...el.querySelectorAll('table.matrix tbody tr')].map(tr=>[...tr.children].map(td=>td.textContent.trim().replace(/[+−]/g,m=>m==='−'?'-':'+').replace(/,/g,'')));
+    const csv='﻿'+[hdr,...rows].map(r=>r.map(v=>/[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v).join(',')).join('\r\n');
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));
+    a.download=`myntra_inventory_${S.date}_${S.view}.csv`; document.body.appendChild(a); a.click(); a.remove();
+  };
 }
 
 init();

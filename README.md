@@ -52,10 +52,30 @@ and returns are picked up automatically. Dates outside the report are left untou
    and cumulative target is the running sum. If the phasing doesn't add up to exactly
    100%, it's rescaled so the days still sum to the monthly target (the script tells you).
 
-3. Create `inputs/sku_plans/2026-12.csv` (copy `templates/sku_plan_template.csv`):
-   `style_id, nh_sku, sp, category, variant, prev_month_drr, planned_drr`.
-   If a month has no plan file, the most recent earlier plan is used.
-   `prev_month_drr` is replaced automatically by the actual DRR when last month's data is saved.
+3. Upload the SKU plan for **every NH SKU** you want tracked, as
+   `inputs/sku_plans/2026-12.csv` (or `.xlsx`). Copy `templates/sku_plan_template.csv`:
+
+   | NH SKU | Units | Final Amount | Category *(optional)* | Variant *(optional)* |
+   |---|---|---|---|---|
+
+   Units and Final Amount are the month's plan. Planned DRR = Units ÷ days in month,
+   planned ₹/day = Final Amount ÷ days in month.
+
+4. Upload the NH SKU ↔ Style ID mapping as `inputs/sku_mapping/2026-12.csv` (or `.xlsx`),
+   one row per style ID (copy `templates/sku_mapping_template.csv`). An NH SKU with several
+   style IDs gets the sales of all of them added together.
+
+   If a month has no plan file, the latest earlier one is used. Mapping files **add up**:
+   every file in `inputs/sku_mapping/` dated up to that month is applied (later files win),
+   so a new file only needs new or changed rows. Column names are flexible
+   (`NH SKU` / `nh_sku`, `Final Amount` / `Amount`, etc.).
+
+5. Run `python update_dashboard.py --rebuild --push`.
+
+The script tells you if any planned NH SKU has no style ID mapping (it'll show zero sales)
+and if the SKU plan's total amount differs from the monthly target by more than 2%.
+Every NH SKU in the plan appears on the dashboard, even with zero sales; style IDs that
+sell but aren't mapped appear under "Not in plan".
 
 ## What's where
 
@@ -65,12 +85,15 @@ dashboard_template.html       dashboard layout (data is injected into it)
 inputs/
   sales_reports/              raw Myntra CSVs  (NOT committed – contains customer city/pincode)
   targets/                    monthly_targets.csv + YYYY-MM.csv phasing per month
-  sku_plans/                  YYYY-MM.csv planned DRR per SKU
+  sku_plans/                  YYYY-MM.csv|xlsx  NH SKU, planned units, planned final amount
+  sku_mapping/                YYYY-MM.csv|xlsx  NH SKU <-> Style ID
 data/
   sales/YYYY-MM.csv           cleaned date × style units and revenue – one file per month, kept forever
-  exports/                    YYYY-MM_dod_target_vs_actual.csv, YYYY-MM_sku_daily_units.csv
+  exports/                    YYYY-MM_dod_target_vs_actual.csv, YYYY-MM_sku_daily_units.csv / _revenue.csv
   meta.json, update_log.csv   data-through date per month, run history
 docs/index.html               the dashboard (GitHub Pages serves this)
+docs/downloads/               myntra_sku_daily_YYYY-MM.xlsx – the SKU daily sheet as Excel (Download Excel button)
+excel_export.py               builds that Excel file
 ```
 
 ## Reading the dashboard
@@ -79,10 +102,18 @@ docs/index.html               the dashboard (GitHub Pages serves this)
   for the rest of the month, a day strip (green = beat that day's target, red = missed),
   charts, and the full phasing table with day delta and cumulative delta.
   Delta = cumulative actual − cumulative target: negative means behind plan.
-- **SKU daily** – units (or revenue) per SKU per day. Green = at or above planned DRR,
-  red = below. Search, filter by category, sort any column, or show only SKUs below plan MTD.
+- **SKU daily** – units (or revenue) per NH SKU per day. Green = at or above planned DRR
+  (or planned ₹/day in revenue view), red = below. Also shows month plan and % of month plan achieved. Search, filter by category, sort any column, or show only SKUs below plan MTD.
   SKUs selling but missing from the plan appear under "Not in plan".
+  **Download Excel** gives the month as an .xlsx with two sheets (units, revenue), the same
+  green/red colouring, filters on every column, and a totals row that follows the filter.
 - **Categories** – the same grid rolled up by category.
+- **SJIT share** – share of orders fulfilled from Myntra warehouses (`po_type` = FBM) vs our own
+  (PPMP), overall and per NH SKU, day by day. Toggle net orders (after cancellations/returns) or
+  all orders; show cells as share % or FBM/total; sort any column.
+- **Unmapped styles** – style IDs that got orders this month but aren't in the NH SKU mapping
+  (or map to an NH SKU missing from the plan), with orders, revenue and daily orders.
+  Download as CSV, fill in the NH SKU column, paste into `inputs/sku_mapping/` and rerun.
 - Use the month picker to look at any past month.
 
 ## Sharing via GitHub
