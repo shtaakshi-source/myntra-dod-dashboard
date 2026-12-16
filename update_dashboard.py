@@ -9,6 +9,8 @@ Usage
     python update_dashboard.py --rebuild            # only rebuild the dashboard from saved data
     python update_dashboard.py --push               # ...and commit + push to GitHub afterwards
 
+Myntra Now sales files (sale_raw_data.csv) go in inputs/mnow_reports/ and are read on every run.
+
 What it does
 ------------
 1. Reads the Myntra Seller Orders Report.
@@ -40,6 +42,7 @@ import pandas as pd
 from excel_export import write_sjit_excel, write_sku_excel
 from inventory import (build_inventory_payload, is_inventory_report, process_all_inventory_reports,
                        save_wh_sales)
+from mnow import build_mnow, is_mnow_report, process_mnow_reports, write_mnow_excel
 
 ROOT = Path(__file__).resolve().parent
 REPORTS_DIR = ROOT / "inputs" / "sales_reports"
@@ -706,7 +709,7 @@ def build_month(month: str, meta: dict) -> dict:
         for sku, r in plan.iterrows():
             prev = prev_drr_calc.get(sku, r.get("prev_month_drr"))
             skus.append({
-                "sku": sku, "styles": sorted(styles_by_sku.get(sku, [])),
+                "_key": sku, "sku": sku, "styles": sorted(styles_by_sku.get(sku, [])),
                 "sp": _num(r.get("sp")),
                 "cat": str(r["category"]) if pd.notna(r.get("category")) and str(r.get("category")).strip() else cat_lookup.get(sku, "Uncategorised"),
                 "name": str(r["variant"]) if pd.notna(r.get("variant")) and r.get("variant") else from_sales(sku, "style_name"),
@@ -726,7 +729,7 @@ def build_month(month: str, meta: dict) -> dict:
             continue
         mapped = not str(key).startswith("STYLE-")
         skus.append({
-            "sku": key if mapped else (from_sales(key, "seller_sku") or key),
+            "_key": key, "sku": key if mapped else (from_sales(key, "seller_sku") or key),
             "styles": sorted(styles_by_sku.get(key, [])) if mapped else [int(str(key)[6:])],
             "sp": None, "cat": cat_lookup.get(key if mapped else (from_sales(key, "seller_sku") or key), "Uncategorised"),
             "name": from_sales(key, "style_name"),
@@ -737,6 +740,19 @@ def build_month(month: str, meta: dict) -> dict:
             **sj_fields(key),
             "inPlan": False,
         })
+
+    # ---- Mnow (quick commerce from Myntra Now dark stores) per SKU and day
+    mnow, mnow_by_key = build_mnow(month, days, through_d, lambda sid: mapping.get(int(sid), f"STYLE-{int(sid)}"))
+    have = set()
+    for s_ in skus:
+        k = s_.pop("_key")
+        have.add(k)
+        if k in mnow_by_key:
+            s_.update(mnow_by_key[k])
+    missing = [k for k in mnow_by_key if k not in have]
+    if missing:
+        log(f"NOTE: {len(missing)} Mnow style(s) have no orders-report sales in {month} and aren't on the Mnow tab: "
+            f"{', '.join(map(str, missing[:6]))}")
 
     if plan is not None and targets is not None:
         tot = plan["planned_amount"].sum()
@@ -761,6 +777,7 @@ def build_month(month: str, meta: dict) -> dict:
         "daily": day_rows,
         "skus": skus,
         "unmapped": unmapped,
+        "mnow": mnow,
         "unmappedCsv": f"downloads/unmapped_styles_{month}.csv" if unmapped else None,
     }
 
@@ -857,6 +874,10 @@ def render(meta: dict) -> None:
                 sj = f"myntra_sjit_share_{m['month']}.xlsx"
                 write_sjit_excel(m, OUTPUT_HTML.parent / "downloads" / sj)
                 m["sjitExcel"] = f"downloads/{sj}"
+            if m.get("mnow"):
+                mn = f"myntra_mnow_{m['month']}.xlsx"
+                write_mnow_excel(m, OUTPUT_HTML.parent / "downloads" / mn)
+                m["mnowExcel"] = f"downloads/{mn}"
     inv = None
     try:
         latest = months[-1]
@@ -896,7 +917,7 @@ def main() -> None:
         if given:
             report = given
         else:
-            files = sorted((p for p in REPORTS_DIR.glob("*.csv") if not is_inventory_report(p)),
+            files = sorted((p for p in REPORTS_DIR.glob("*.csv") if not is_inventory_report(p) and not is_mnow_report(p)),
                            key=lambda p: p.stat().st_mtime)
             if not files:
                 sys.exit("No report found. Put the Myntra CSV in inputs/sales_reports/ or pass its path.")
@@ -905,6 +926,7 @@ def main() -> None:
         merge_into_store(pivot, start, end)
 
     process_all_inventory_reports(extra_inv)
+    process_mnow_reports()
 
     render(load_meta())
     if args.push:

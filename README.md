@@ -77,6 +77,23 @@ and if the SKU plan's total amount differs from the monthly target by more than 
 Every NH SKU in the plan appears on the dashboard, even with zero sales; style IDs that
 sell but aren't mapped appear under "Not in plan".
 
+
+## Mnow (Myntra Now) tab
+
+Mnow orders are SJIT (po_type FBM) orders shipped from Myntra Now dark stores, so they are
+already inside the Seller Orders Report: **they are not additional sales**. The tab counts them
+from the report itself (order lines whose warehouse ID is `Type = Mnow` in `inputs/warehouses.csv`),
+so total, SJIT and Mnow are on the same net basis and it updates with every daily run.
+
+It shows Mnow orders by SKU and day, and Mnow as a % of each SKU's SJIT and total orders,
+plus city and dark-store splits.
+
+Optional: drop Myntra's Mnow sales file (`..._sale_raw_data.csv`) into `inputs/mnow_reports/`.
+It adds Mnow GMV, a day-by-day check that every Mnow unit is in the orders report (same style,
+same day, at a Mnow store; the file has no order IDs), and days the orders report hasn't reached yet.
+A newer file replaces the dates it covers. If Myntra opens a new dark store, add it to
+`inputs/warehouses.csv` with Type `Mnow`.
+
 ## What's where
 
 ```
